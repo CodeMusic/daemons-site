@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play it -- DAEMONS</title>
+<meta name="description" content="How to play DAEMONS: patch a cartridge you own with the free BPS patches, then play on a handheld or an emulator. And where the ideas came from.">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .intro { padding: 56px 0 10px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; counter-reset: s; }
+  .step { padding: 22px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -14px; left: 18px; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 800; background: linear-gradient(135deg, var(--content), var(--subtle), var(--context)); }
+  .step h3 { font-family: var(--mono); letter-spacing: .1em; font-size: 15px; margin-top: 8px; }
+  .step p { color: var(--dim); margin: 0 0 10px; font-size: 15px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+  .which { margin-top: 22px; padding: 18px 22px; font-size: 15px; color: var(--dim); }
+  .which table { width: 100%; border-collapse: collapse; margin-top: 8px; font-family: var(--mono); font-size: 13px; }
+  .which td { padding: 7px 4px; border-top: 1px solid var(--line); color: var(--ink); }
+  .which td:first-child { width: 120px; }
+  .books { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
+  .books a { display: block; padding: 16px 18px; text-decoration: none; color: var(--ink); }
+  .books a b { font-family: var(--mono); letter-spacing: .1em; font-size: 13px; display: block; margin-bottom: 4px; }
+  .books a span { color: var(--dim); font-size: 14px; }
+  .roots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
+  .root { padding: 20px 22px; text-decoration: none; color: var(--ink); display: block; transition: border-color .2s, transform .2s; }
+  .root:hover { border-color: var(--subtle); transform: translateY(-2px); color: var(--ink); }
+  .root .yr { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--gold); }
+  .root h3 { font-family: var(--mono); font-size: 16px; letter-spacing: .08em; margin: 6px 0 6px; }
+  .root p { margin: 0; color: var(--dim); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap intro">
+    <p class="kicker">Play it</p>
+    <h2>Bring your own cartridge</h2>
+    <p class="lede">DAEMONS is free, and it is a patch: a small file that turns a game you already own into this one. Nobody here will ever hand you the game itself.</p>
+    <div class="steps">
+      <div class="card step"><h3>Pick an edition</h3><p><b>CONTENT</b> patches FireRed. <b>CONTEXT</b> patches LeafGreen. Same world, same type chart, byte for byte; each sees a few things the other does not.</p></div>
+      <div class="card step"><h3>Patch your copy</h3><p>Download the BPS patch for your edition and version from the latest release, and apply it to a backup of your own cartridge with any BPS patcher.</p>
+        <p><a class="btn hot" href="https://github.com/CodeMusic/DAEMONS/releases/latest">The latest patches</a></p></div>
+      <div class="card step"><h3>Play</h3><p>On a Game Boy Advance with a flash cart, or in any GBA emulator on a computer or a phone. Long black screens are the game thinking, not a hang.</p></div>
+    </div>
+    <div class="card which">Which patch is which:
+      <table>
+        <tr><td>CONTENT</td><td>for FireRed 1.0, or FireRed Rev 1</td></tr>
+        <tr><td>CONTEXT</td><td>for LeafGreen 1.0, or LeafGreen Rev 1</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Read first, if you like</p>
+      <h2>The manuals</h2>
+      <div class="books">
+        <a class="card" href="https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-microstart.pdf"><b>MICRO-START</b><span>Five pages: what it is, getting it going, the buttons.</span></a>
+        <a class="card" href="https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-quickstart.pdf"><b>QUICK-START</b><span>The same, in large type, a step at a time.</span></a>
+        <a class="card" href="https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-manual.pdf"><b>THE PLAYER'S MANUAL</b><span>How everything works, never where.</span></a>
+        <a class="card" href="https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-companion-manual.pdf"><b>THE COMPANION</b><span>Carry your daemon away from the game, on your phone.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="elsewhere" style="background: rgba(24,18,48,.55)">
+    <div class="wrap">
+      <p class="kicker">Where it came from</p>
+      <h2>Fifteen years of notes</h2>
+      <p class="lede">The ideas in DAEMONS were written down long before there was a game: first as blog posts about minds and code, then as a model of how a mind
+        reads what it sees, then as a rock opera. The game is where they went to be played instead of argued.</p>
+      <div class="roots">
+        <a class="card root" href="https://neuralcrossroads.wordpress.com"><span class="yr">2011 &ndash; 2012</span><h3>Neural Crossroads</h3><p>The first blog. Most of the game is already there, unnamed.</p></a>
+        <a class="card root" href="https://github.com/CodeMusic/DAEMONS/tree/main/docs/archive/psychologycode"><span class="yr">2013 &ndash; 2014</span><h3>PsychologyCode</h3><p>The missing middle. The site is gone; its posts were recovered and are kept here.</p></a>
+        <a class="card root" href="https://seeingsharp.ca"><span class="yr">2021 &ndash; now</span><h3>Seeing Sharp</h3><p>Where the metaphor became an architecture, and the model got its name.</p></a>
+        <a class="card root" href="https://codemusic.ca"><span class="yr">The studio</span><h3>CodeMusic</h3><p>The rest of the work: software, music, and the machines the daemons are named after.</p></a>
+        <a class="card root" href="https://github.com/CodeMusic"><span class="yr">The code</span><h3>On GitHub</h3><p>The game's design bible, its tools, the companion and this site, all in the open.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/js/common.js"></script>
+</body>
+</html>

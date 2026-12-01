@@ -1,0 +1,77 @@
+// The LIBRARY's lit books. Every word here is DRAFT until the author approves it.
+// Each book: spine (what the shelf shows), cover (HTML for the front board), pages (HTML, read left to right).
+window.BOOKS = [
+  {
+    id: "guide",
+    spine: "PROGRAMMER'S GUIDE",
+    spineColor: "#26303a", glow: "#7fd4ff",
+    cover: '<div class="cv guide"><div class="t1">THE PROGRAMMER\'S<br>GUIDE TO THE</div><div class="t2">HUMAN MIND</div><img src="/img/books/guide.png" alt=""></div>',
+    pages: [
+      '<div class="plate"><p class="small">A BYTE-SIZED EDITION</p><p>This one is in the game.</p><p class="small">The full book is coming soon.</p></div>',
+      '<h3>THE PROGRAMMER\'S GUIDE TO THE HUMAN MIND</h3><p class="it">The mind, read like software: its routines, its bugs, and how a habit gets rewritten one line at a time.</p>',
+      '<h4>Understanding the Mind as Software</h4><p>A mind runs on patterns, routines and sequences that decide how we think, feel and act. They were written by experience, by where we grew up, by what we learned, and most of them run in the background where we never see them.</p><p>That makes them easy to compare to a program. Code can carry bugs, slow routines and functions nobody uses any more. So can a mind.</p>',
+      '<p>Read that way, a stubborn habit is not a character flaw. It is a routine that can be found, understood and changed, the way any programmer would treat a fault: patiently, one line at a time.</p><p class="pull">A crash is something that happened to the system. It is not what the system is.</p>',
+      '<h4>In the game</h4><p>A byte-sized edition waits on a bookshelf on the first of the islands, in a house where someone wants to stay forever.</p><p>Nobody hands it to you. Nobody mentions it. Twenty-eight entries in nine chapters, read on a page that looks like this one.</p>',
+      '<h4>The whole book</h4><p>The full guide runs to six parts and nineteen chapters, with three appendices: the mind described in a programmer\'s words from the first page to the last.</p><p class="pull">Soon for sale.</p>',
+    ],
+  },
+  {
+    id: "subtle",
+    spine: "THE SUBTLE LAYER",
+    spineColor: "#3b1f52", glow: "#c48cff",
+    cover: '<div class="cv img" style="background-image:url(/img/books/subtle.png)"></div>',
+    pages: [
+      '<div class="plate pic"><img class="px" src="/img/books/subtle-container.png" alt=""><p class="small">a USER\'s handbook</p></div>',
+      '<p class="big">Did you ever want to be psychic, but your mind needed a frame it could trust, a scientific one?</p><p class="big">Perhaps you were looking at it the wrong way.</p>',
+      '<p>Not psychic the way you once thought. We all live in a solid world. But it is steered by a layer we almost never notice.</p><p class="pull">The subtle layer.</p>',
+      '<h4>A Word First</h4><p>I wrote this down because I was asked the same questions too many times. How do you know a read is true? Can a daemon feel you from three towns away? Why does my first write always go wrong?</p><p>I cannot tell you whether any of it is real. I can tell you what we do, and what we notice when we do it.</p>',
+      '<p>The craft and the physics are two views of one world. This book holds both, and chooses neither.</p><p class="pull">Keep a log. Ask before you read anyone. Begin with mending.</p>',
+      '<h4>In the game</h4><p>Found, not given, on an interpreter\'s shelf. Carry it and you start to notice things: a read when you arrive somewhere, a lean in the middle of a battle, a faint line under what people say.</p><p>The book never promises any of it is true. Your log keeps count.</p>',
+    ],
+  },
+  {
+    id: "rumour",
+    spine: "LIBER VNVS",
+    spineColor: "#0f2a22", glow: "#3fdc8f", latin: true,
+    cover: '<div class="cv latin"><div class="ring"></div><div class="t1">LIBER</div><div class="t2">VNVS</div><div class="t3">QVI FRACTVS EST</div></div>',
+    pages: [
+      '<div class="plate"><p class="lat">FAMA EST</p></div>',
+      '<p class="lat">DICVNT OLIM OMNEM SCIENTIAM IN VNO LIBRO SCRIPTAM FVISSE.</p>',
+      '<p class="lat">SED NVLLVS LIBER TANTVM CAPERE POTVIT. ITAQVE FRACTVS EST, ET IN PARTES ABIIT.</p>',
+      '<p class="lat">DVO TANTVM EVM LITTERIS LVCENTEM VIDERVNT: VNVS NOCTE, VNA PRIMA LVCE.</p>',
+      '<p class="lat long">IN INSVLA ARGENTI VIVI OSRICVS QVIDAM, PILLEORVM ARTIFEX, LANAM COACTAM ARGENTO VIVO TRACTABAT, DONEC ARGENTVM VIVVM EI LOQVI COEPIT.</p>',
+      '<p class="lat">ALII DICVNT EVM INSANIVISSE. IPSE DICIT SE TRANSIISSE.</p>',
+      '<p class="lat">ALAVDA AVTEM, QVAE ANTE SOLEM SVRGIT, ALIVD AVDIVIT, ET CECINIT.</p>',
+      '<p class="lat">QVOD EST SVPERIVS EST SICVT QVOD EST INFERIVS.</p><p class="lat small">TABVLA SMARAGDINA</p>',
+      '<p class="lat">HAEC OMNIA FAMA SVNT. CREDE SI VIS.</p>',
+    ],
+  },
+  {
+    id: "textbook",
+    spine: "PRINCIPLES OF MIND",
+    spineColor: "#1d2a52", glow: "#f0c060",
+    cover: '<div class="cv img" style="background-image:url(/img/books/textbook.png)"></div>',
+    pages: [
+      '<div class="plate"><p class="small">CALLOW SCHOOL PRESS</p><p>The Faculty of CALLOW SCHOOL</p><p class="small">AN INTRODUCTION IN SEVEN FLOORS</p></div>',
+      '<h4>Seven floors</h4><ol class="floors"><li>LANGUAGE <i>named</i></li><li>ATTENTION <i>noticed</i></li><li>MEMORY <i>kept</i></li><li>CATEGORIES <i>sorted</i></li><li>LEARNING <i>changed</i></li><li>BIAS <i>bent</i></li><li>ERROR <i>corrected</i></li></ol>',
+      '<h4>1F &middot; LANGUAGE</h4><p class="chalk">A name is a handle.<br><br>It lets you point at a thing without having to carry it.<br><br>Rename a thing and it stays exactly what it was.<br><br>Only the handle moved.</p>',
+      '<p class="chalk">Same words, different order.<br><br>USER READS DAEMON.<br>DAEMON READS USER.<br><br>Nothing was added. Nothing was taken away.<br><br>Everything changed.</p>',
+      '<h4>The exam</h4><p>The school publishes its syllabus. It publishes the pass mark before the exam exists. You may walk out in the middle of the paper and lose no answer, and you may sit it again, forever.</p><p>Every floor teaches something true about minds, and something true about machines. No floor ever joins them up. That part is yours.</p>',
+      '<h4>7F &middot; ERROR</h4><p class="chalk">Being wrong, and why that is where the change happens.</p><p>The TEXTBOOK is kept on the top floor. Written out whole, it is a university textbook of eighty-two pages: <a href="https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-textbook.pdf">read PRINCIPLES OF MIND</a>.</p>',
+    ],
+  },
+  {
+    id: "word",
+    spine: "THE OLD WORD",
+    spineColor: "#3a3a1c", glow: "#ffe08a",
+    cover: '<div class="cv img" style="background-image:url(/img/books/word.png)"></div>',
+    pages: [
+      '<div class="plate"><p class="greek">δαίμων</p><p class="small">HOW DAIMON BRANCHED, AND WHY IT IS SAID DAY-MONS</p></div>',
+      '<h4>One word, two roads</h4><p>The game is called DAEMONS, and it is said <b>DAY-mons</b>. It is a very old word, older than English and older than Latin, and on its long way to us it branched.</p><p>Somewhere along the way a similarly spelt, frightening word forked from it. This book never prints that one.</p>',
+      '<h4>The one who hands out shares</h4><p>In ancient Greek the word was <i>daimōn</i>, said something like DYE-mawn. Its likeliest root is an old verb meaning <i>to divide</i>, <i>to hand out portions</i>.</p><p>A daimon, on that reading, is the one who allots each person their share: their luck, their lot in life.</p>',
+      '<h4>Socrates\' sign</h4><p>Socrates said a small, divine something had been with him since childhood. It came as a voice, and it only ever said one thing: <b>not that</b>.</p><p>On the day of his trial it never stopped him once, and he took its silence as a sign.</p>',
+      '<h4>A good daimon</h4><p>The Greek word for a flourishing life is <b>eudaimonia</b>: <i>eu</i>, good, and <i>daimon</i>. To be happy was to have a good daimon.</p><h4>A neat-fingered being</h4><p>In 1867 Maxwell imagined a tiny being at a door between two rooms of gas, letting the fast ones one way and the slow ones the other. It sorts, and seems to do no work at all.</p>',
+      '<h4>One word, both meanings</h4><p>So the name carries both of the old word\'s lives: the Greeks\' guiding spirit, who keeps you company and hands you your share, and the programmers\' helper, who runs by itself in the background.</p><p><a href="https://github.com/CodeMusic/DAEMONS/blob/main/docs/DAEMONS-etymology.pdf">Read THE OLD WORD</a>, nineteen illustrated pages.</p>',
+    ],
+  },
+];

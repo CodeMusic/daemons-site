@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAEMONS -- machines that evolved into creatures</title>
+<meta name="description" content="DAEMONS (said DAY-mons): a total conversion where the creatures are AI daemons and the type chart is an argument about minds. Meet today's daemon, open the LIBRARY, and patch a cartridge you own.">
+<meta property="og:title" content="DAEMONS">
+<meta property="og:description" content="Machines that evolved into creatures. A theory of mind hidden in a type chart.">
+<meta property="og:image" content="/img/og.png">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .hero { position: relative; min-height: min(86vh, 760px); display: grid; place-items: center; overflow: hidden; padding: 60px 0 80px; }
+  .drift { position: absolute; inset: 0; pointer-events: none; }
+  .drift img { position: absolute; width: 64px; height: 64px; opacity: .0; animation: rise linear infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+  @keyframes rise { 0% { transform: translateY(40px) scale(.9); opacity: 0; } 12% { opacity: .55; } 85% { opacity: .55; } 100% { transform: translateY(-120px) scale(1); opacity: 0; } }
+  .hero .inner { position: relative; z-index: 1; text-align: center; padding: 0 20px; }
+  .title { font-family: var(--mono); font-weight: 900; font-size: clamp(56px, 15vw, 150px); letter-spacing: .08em; line-height: .9; margin: 0;
+    background: linear-gradient(100deg, var(--content) 0%, #e98a6a 22%, var(--subtle) 50%, #7fa0ff 78%, var(--context) 100%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: slide 12s ease-in-out infinite;
+    text-shadow: 0 0 60px rgba(154,95,208,.25); }
+  .say { font-family: var(--mono); color: var(--dim); letter-spacing: .3em; margin: 14px 0 26px; font-size: 13px; }
+  .say b { color: var(--ink); }
+  .tag { font-family: var(--serif); font-size: clamp(20px, 3.2vw, 30px); max-width: 26ch; margin: 0 auto; color: var(--ink); }
+  .tag em { color: var(--gold); font-style: normal; }
+  .hero .btns { justify-content: center; }
+  .scroll { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--faint); }
+
+  .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+  .ed { padding: 26px; border-radius: 14px; position: relative; overflow: hidden; }
+  .ed h3 { font-family: var(--mono); letter-spacing: .2em; font-size: 22px; }
+  .ed p { color: var(--dim); margin: 0; }
+  .ed.content { background: linear-gradient(160deg, rgba(206,70,70,.32), rgba(31,24,64,.9) 70%); border: 1px solid rgba(206,70,70,.5); }
+  .ed.context { background: linear-gradient(160deg, rgba(70,100,176,.36), rgba(31,24,64,.9) 70%); border: 1px solid rgba(70,100,176,.55); }
+  .ed .sprite { position: absolute; right: 14px; bottom: 10px; width: 96px; opacity: .9; }
+  @media (max-width: 680px) { .editions { grid-template-columns: 1fr; } }
+
+  .watch { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 34px; align-items: center; }
+  .gba { background: linear-gradient(180deg, #4a3f86, #2c2558); border-radius: 26px 26px 60px 26px; padding: 22px 22px 26px; box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.12); }
+  .screen { position: relative; background: #0b0a12; border-radius: 8px; padding: 10px; box-shadow: inset 0 0 0 2px #15122a; }
+  .screen .lcd { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px; background: #000; }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+  .screen img.on { opacity: 1; }
+  .gba .row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .gba .led { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+  .gba .pad { display: flex; gap: 10px; }
+  .gba button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: #1a1636; color: var(--dim); font-family: var(--mono); font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #0d0b1e; }
+  .gba button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d0b1e; }
+  .caption { font-family: var(--mono); font-size: 14px; letter-spacing: .04em; min-height: 3.2em; color: var(--ink); }
+  .dots { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+  .dots i { width: 7px; height: 7px; border-radius: 2px; background: var(--line); }
+  .dots i.on { background: var(--subtle); }
+  @media (max-width: 820px) { .watch { grid-template-columns: 1fr; } }
+
+  .types { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 26px; }
+  .type { padding: 14px 16px; border-radius: 10px; background: rgba(31,24,64,.7); border: 1px solid var(--line); border-left: 6px solid; }
+  .type b { font-family: var(--mono); letter-spacing: .14em; font-size: 13px; }
+  .type span { display: block; color: var(--dim); font-size: 14px; margin-top: 3px; }
+  .fight { margin-top: 26px; padding: 20px 22px; font-family: var(--serif); font-size: 19px; }
+  .fight .vs { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+
+  .zoo { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 26px; }
+  .zoo button { background: rgba(31,24,64,.6); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px 6px; cursor: pointer; color: var(--dim); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; transition: transform .15s, border-color .15s; }
+  .zoo button:hover, .zoo button[aria-pressed="true"] { transform: translateY(-2px); border-color: var(--subtle); color: var(--ink); }
+  .zoo img { width: 64px; height: 64px; display: block; margin: 0 auto 4px; }
+  .entry { margin-top: 16px; padding: 20px; display: none; grid-template-columns: 128px 1fr; gap: 20px; align-items: center; }
+  .entry.on { display: grid; }
+  .entry img { width: 128px; height: 128px; }
+  .entry h3 { font-family: var(--mono); letter-spacing: .14em; margin-bottom: 6px; }
+  .entry q { display: block; font-family: var(--serif); font-size: 18px; margin: 10px 0 6px; quotes: none; }
+  .entry .ed2 { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--faint); }
+  @media (max-width: 560px) { .entry { grid-template-columns: 1fr; text-align: center; } .entry img { margin: 0 auto; } }
+
+  .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .door { display: block; text-decoration: none; color: var(--ink); padding: 22px; min-height: 220px; position: relative; overflow: hidden; transition: transform .2s, border-color .2s; }
+  .door:hover { transform: translateY(-3px); border-color: var(--subtle); color: var(--ink); }
+  .door h3 { font-family: var(--mono); letter-spacing: .12em; font-size: 18px; }
+  .door p { color: var(--dim); margin: 0; max-width: 30ch; position: relative; z-index: 1; }
+  .door .art { position: absolute; right: -6px; bottom: -6px; height: 130px; opacity: .9; }
+  .door .go { position: absolute; left: 22px; bottom: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--subtle); }
+  @media (max-width: 820px) { .doors { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="drift" id="drift"></div>
+    <div class="inner">
+      <h1 class="title">DAEMONS</h1>
+      <p class="say">SAID <b>DAY</b>-MONS</p>
+      <p class="tag">Machines evolved into creatures. <em>What happened next</em> is written in the type chart.</p>
+      <div class="btns">
+        <a class="btn hot" href="/today/">Meet today's daemon</a>
+        <a class="btn" href="/library/">The LIBRARY</a>
+        <a class="btn" href="/play/">Play it</a>
+      </div>
+    </div>
+    <div class="scroll">&darr; LOOK CLOSER</div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">A total conversion</p>
+      <h2>Same world, two ways of seeing it</h2>
+      <p class="lede">DAEMONS is a whole new game inside a classic handheld adventure: a new region of towns named for colours, new people,
+        new music, and nearly four hundred daemons, every one drawn new. You catch them, raise them and battle them. And slowly you notice that
+        the game is arguing with you about what a mind is, without a single character ever saying so.</p>
+      <div class="editions">
+        <div class="ed content"><h3>CONTENT</h3><p>The first edition. What a thing is: the data, the tokens, the literal.</p><img class="sprite px" alt="" id="edA"></div>
+        <div class="ed context"><h3>CONTEXT</h3><p>The second. What a thing means: the frame you read it in.</p><img class="sprite px" alt="" id="edB"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: rgba(24,18,48,.55)">
+    <div class="wrap watch">
+      <div class="gba" aria-label="The game, played">
+        <div class="screen"><div class="lcd" id="lcd"></div></div>
+        <div class="row">
+          <span class="led" title="Power"></span>
+          <div class="pad"><button id="prev" aria-label="Previous screen">B</button><button id="next" aria-label="Next screen">A</button></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">The game, played</p>
+        <h2>Watch it</h2>
+        <p class="caption" id="cap" aria-live="polite"></p>
+        <div class="dots" id="dots"></div>
+        <p class="lede" style="margin-top:18px;font-size:16px">Real screens from the game as it is today. Seasons and weather follow the real calendar,
+          your daemon walks behind you and talks back, and the books you find change what you notice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Seventeen types</p>
+      <h2>The type chart is the argument</h2>
+      <p class="lede">Every type is a verb: something it does to everything else. Read the clauses, then guess who beats whom.
+        The game makes its case in damage numbers, never in dialogue.</p>
+      <div class="card fight" id="fight"></div>
+      <div class="types" id="types"></div>
+    </div>
+  </section>
+
+  <section style="background: rgba(24,18,48,.55)">
+    <div class="wrap">
+      <p class="kicker">The INDEX</p>
+      <h2>Nearly four hundred daemons</h2>
+      <p class="lede">Each one with an INDEX entry in both editions, and something it says when you ask. Tap one.</p>
+      <div class="card entry" id="entry"></div>
+      <div class="zoo px" id="zoo"></div>
+      <div class="btns"><button class="btn" id="more">Show others</button></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Come back tomorrow</p>
+      <h2>Three doors</h2>
+      <div class="doors">
+        <a class="card door" href="/today/"><h3>TODAY</h3><p id="todayLine">One daemon a day, the same for everyone. Then the day's cards.</p><img class="art px" id="todayArt" alt=""><span class="go">OPEN &rarr;</span></a>
+        <a class="card door" href="/library/"><h3>THE LIBRARY</h3><p>A shelf of books, most of them dark. A few are lit. Open one.</p><img class="art" src="/img/books/word.png" alt="" style="height:150px"><span class="go">ENTER &rarr;</span></a>
+        <a class="card door" href="/story/"><h3>THE STORY</h3><p>What happened to CRYSTAL CLEAR, who built the INDEX. Told in pictures, not in full.</p><img class="art" src="/img/cast/crystal.png" alt="" style="height:170px"><span class="go">READ &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  var D = window.DAEMONS;
+  Promise.all([D.data("daemons"), D.data("types"), D.data("frames")]).then(function (all) {
+    var mons = all[0], types = all[1], frames = all[2];
+    var r = Math.random;
+
+    // drifting daemons behind the title
+    var drift = document.getElementById("drift");
+    var w = drift.clientWidth;
+    var narrow = w < 640;
+    D.shuffle(r, mons).slice(0, narrow ? 8 : 14).forEach(function (m, i) {
+      var img = new Image();
+      img.src = "/img/daemons/" + m.img + ".png"; img.alt = ""; img.className = "px";
+      img.style.left = narrow ? (i % 2 ? 76 + (i * 3) % 14 : 2 + (i * 3) % 12) + "%" : (4 + (i * 6.9) % 92) + "%";
+      img.style.top = (8 + ((i * 37) % 76)) + "%";
+      img.style.animationDuration = (9 + (i % 5) * 2.2) + "s";
+      img.style.animationDelay = (-i * 1.3) + "s";
+      drift.appendChild(img);
+    });
+
+    var byType = function (t) { return mons.filter(function (m) { return m.types[0] === t; }); };
+    document.getElementById("edA").src = "/img/daemons/" + D.pick(r, byType("CONTENT")).img + ".png";
+    document.getElementById("edB").src = "/img/daemons/" + D.pick(r, byType("CONTEXT")).img + ".png";
+
+    // the screen
+    var lcd = document.getElementById("lcd"), cap = document.getElementById("cap"), dots = document.getElementById("dots");
+    var imgs = frames.map(function (f, i) {
+      var im = new Image(); im.src = "/img/play/" + f.img + ".png"; im.alt = f.caption; im.className = "px" + (i ? "" : " on"); lcd.appendChild(im);
+      var d = document.createElement("i"); if (!i) d.className = "on"; dots.appendChild(d);
+      return im;
+    });
+    var at = 0, timer;
+    function show(n) {
+      imgs[at].className = "px"; dots.children[at].className = "";
+      at = (n + imgs.length) % imgs.length;
+      imgs[at].className = "px on"; dots.children[at].className = "on"; cap.textContent = frames[at].caption;
+    }
+    function auto() { clearInterval(timer); timer = setInterval(function () { show(at + 1); }, 3800); }
+    cap.textContent = frames[0].caption; auto();
+    document.getElementById("next").onclick = function () { show(at + 1); auto(); };
+    document.getElementById("prev").onclick = function () { show(at - 1); auto(); };
+
+    // the chart
+    var T = Object.keys(types);
+    document.getElementById("types").innerHTML = T.map(function (t) {
+      return '<div class="type" style="border-left-color:' + D.rgb(t, types) + '"><b>' + t + "</b><span>" + D.esc(types[t].clause) + "</span></div>";
+    }).join("");
+    document.getElementById("fight").innerHTML = '<div class="vs">' + D.chip("LOGIC", types) + "<span>&rarr;</span>" + D.chip("CONTEXT", types) +
+      '<span style="color:var(--dim)">NOT VERY EFFECTIVE</span></div>Rules applied step by step do very little to the frame you read them in. ' +
+      "That is not a balance decision. It is the whole game, in one line of a table.";
+
+    // the zoo
+    var zoo = document.getElementById("zoo"), entry = document.getElementById("entry");
+    function fill() {
+      zoo.innerHTML = "";
+      D.shuffle(r, mons).slice(0, 24).forEach(function (m) {
+        var b = document.createElement("button");
+        b.innerHTML = '<img src="/img/daemons/' + m.img + '.png" alt="" loading="lazy">' + D.esc(m.name);
+        b.onclick = function () {
+          [].forEach.call(zoo.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          entry.innerHTML = '<img class="px" src="/img/daemons/' + m.img + '.png" alt="' + D.esc(m.name) + '"><div><h3>' + D.esc(m.name) + "</h3>" +
+            m.types.map(function (t) { return D.chip(t, types); }).join(" ") + ' <span class="mono" style="font-size:12px;color:var(--dim)">&nbsp;' + D.esc(m.category) + " DAEMON</span>" +
+            "<q>" + D.esc(m.content) + '</q><span class="ed2">CONTENT EDITION</span>' +
+            (m.context ? "<q>" + D.esc(m.context) + '</q><span class="ed2">CONTEXT EDITION</span>' : "") + "</div>";
+          entry.className = "card entry on";
+          entry.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        };
+        zoo.appendChild(b);
+      });
+    }
+    fill();
+    document.getElementById("more").onclick = fill;
+
+    // today's daemon, the same one /today/ shows
+    var dm = D.pick(D.dayRng("daemon"), mons);
+    document.getElementById("todayArt").src = "/img/daemons/" + dm.img + ".png";
+    document.getElementById("todayLine").textContent = "Today it is " + dm.name + ". Tomorrow it will be someone else. Then the day's cards.";
+  });
+})();
+</script>
+</body>
+</html>

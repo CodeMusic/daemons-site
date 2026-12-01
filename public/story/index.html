@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happened to Crystal -- DAEMONS</title>
+<meta name="description" content="CRYSTAL CLEAR built the INDEX. This is some of why. Told in pictures, and not all of it.">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .intro { text-align: center; padding: 56px 0 26px; }
+  .intro .lede { margin: 0 auto; }
+  .comic { max-width: 980px; margin: 0 auto 30px; padding: 14px; background: #f2ead8; border-radius: 4px; box-shadow: 0 40px 80px rgba(0,0,0,.55);
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .p { position: relative; overflow: hidden; border: 3px solid #17121f; background: #241c3a; min-height: 300px; opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
+  .p.seen { opacity: 1; transform: none; }
+  .p.w6 { grid-column: span 6; } .p.w4 { grid-column: span 4; } .p.w3 { grid-column: span 3; } .p.w2 { grid-column: span 2; }
+  @media (max-width: 700px) { .comic { grid-template-columns: 1fr; gap: 10px; padding: 10px; } .p.w6, .p.w4, .p.w3, .p.w2 { grid-column: span 1; } .p { min-height: 280px; } }
+  .dots::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: radial-gradient(circle, rgba(0,0,0,.55) 1.1px, transparent 1.4px) 0 0 / 7px 7px; }
+  .cap { position: absolute; z-index: 3; background: #fff6c8; color: #1b1426; font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; line-height: 1.45;
+    padding: 8px 11px; border: 2px solid #17121f; max-width: 78%; box-shadow: 3px 3px 0 #17121f; }
+  .cap.tl { top: 10px; left: 10px; } .cap.br { bottom: 10px; right: 10px; } .cap.bl { bottom: 10px; left: 10px; } .cap.tr { top: 10px; right: 10px; }
+  .say { position: absolute; z-index: 3; background: #fff; color: #17121f; font-family: var(--serif); font-size: 15px; line-height: 1.35; padding: 10px 14px; border: 2px solid #17121f;
+    border-radius: 18px; max-width: 58%; }
+  .say::after { content: ""; position: absolute; width: 16px; height: 16px; background: #fff; border-right: 2px solid #17121f; border-bottom: 2px solid #17121f; bottom: -9px; transform: rotate(45deg); }
+  .say.l::after { left: 26px; } .say.r::after { right: 26px; }
+  .fig { position: absolute; bottom: 0; z-index: 2; }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55)); z-index: 1; }
+
+  /* 1: the lab at night */
+  .lab { background: linear-gradient(180deg, #1b1838 0%, #2c2552 60%, #191430 100%); }
+  .lab .screenglow { position: absolute; right: 12%; top: 18%; width: 34%; height: 46%; border: 3px solid #0e0b18; background: linear-gradient(160deg, #1c4f6b, #0e2233);
+    box-shadow: 0 0 60px 10px rgba(80, 200, 255, .25); }
+  .lab .screenglow::before { content: ""; position: absolute; inset: 12% 10%; background: repeating-linear-gradient(180deg, rgba(120,230,255,.55) 0 2px, transparent 2px 11px); animation: scroll 6s linear infinite; }
+  @keyframes scroll { to { background-position: 0 -110px; } }
+  .lab .starr { position: absolute; right: 22%; top: 30%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff7c2, #f0c060 40%, transparent 70%); animation: breathe 3.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.25); opacity: .7; } }
+  /* 2: declined */
+  .desk { background: linear-gradient(180deg, #3b2e2a, #241a18); }
+  .stack { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); width: 58%; }
+  .stack i { display: block; height: 15px; margin-top: -3px; background: #efe6d2; border: 2px solid #17121f; border-radius: 2px; }
+  .stack i:nth-child(2n) { transform: translateX(6px) rotate(-1.4deg); } .stack i:nth-child(3n) { transform: translateX(-5px) rotate(1deg); }
+  .stamp { position: absolute; left: 50%; top: 26%; transform: translateX(-50%) rotate(-12deg); font-family: var(--mono); font-weight: 900; font-size: 30px; letter-spacing: .14em;
+    color: #c8342e; border: 4px solid #c8342e; padding: 4px 12px; border-radius: 6px; opacity: .9; }
+  /* 3: the doorway */
+  .door3 { background: linear-gradient(180deg, #2a2348, #1a152f); }
+  .doorway { position: absolute; left: 8%; bottom: 0; width: 34%; height: 86%; background: linear-gradient(180deg, #fff3c9, #f3c96a); box-shadow: 0 0 80px 20px rgba(255, 220, 140, .35); z-index: 1; }
+  .shadowman { position: absolute; left: 14%; bottom: 0; width: 22%; height: 78%; z-index: 2; }
+  /* 4: the file */
+  .file { background: linear-gradient(180deg, #4a4f5a, #2b2f38); }
+  .folder { position: absolute; left: 10%; right: 10%; top: 18%; bottom: 14%; background: #d8b878; border: 3px solid #17121f; border-radius: 4px; transform: rotate(-3deg); }
+  .folder::before { content: ""; position: absolute; left: 8%; top: -16px; width: 30%; height: 16px; background: #d8b878; border: 3px solid #17121f; border-bottom: 0; border-radius: 4px 4px 0 0; }
+  .folder b { position: absolute; left: 10%; top: 16%; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: #3a2a12; }
+  .folder .line { position: absolute; left: 10%; right: 12%; height: 2px; background: rgba(58,42,18,.35); }
+  .folder .sig { position: absolute; left: 12%; bottom: 18%; width: 48%; height: 26px; border-bottom: 2px solid #3a2a12; }
+  .folder .sig::after { content: ""; position: absolute; left: 0; bottom: 2px; height: 20px; width: 0; background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30'%3E%3Cpath d='M2 22 C20 2 30 28 46 14 S70 2 80 20 S110 26 120 10 S150 4 160 18 S185 24 198 8' fill='none' stroke='%23151a5a' stroke-width='3'/%3E%3C/svg%3E") left/200px 100% no-repeat; }
+  .p.seen .folder .sig::after { animation: sign 1.6s .8s ease-out forwards; }
+  @keyframes sign { to { width: 100%; } }
+  .stampc { position: absolute; right: 10%; bottom: 20%; font-family: var(--mono); font-weight: 900; font-size: 14px; letter-spacing: .12em; color: #2a6a3a; border: 3px solid #2a6a3a; padding: 3px 7px; transform: rotate(8deg); }
+  /* 5: locked out */
+  .rain { background: linear-gradient(180deg, #151a2c, #262c44); }
+  .rain::before { content: ""; position: absolute; inset: -40px 0 0; z-index: 2; pointer-events: none;
+    background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(170, 190, 255, .22) 14px 15px); animation: fall .6s linear infinite; }
+  @keyframes fall { to { transform: translateY(40px); } }
+  .wall { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; background: #3a3f52; border-left: 4px solid #17121f; z-index: 1; }
+  .wall .reader { position: absolute; left: 14%; top: 40%; width: 34px; height: 52px; background: #15171f; border: 2px solid #000; border-radius: 4px; }
+  .wall .reader::after { content: ""; position: absolute; left: 50%; top: 9px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 14px #ff3b3b; animation: deny 1.2s steps(2) infinite; }
+  @keyframes deny { 50% { opacity: .2; } }
+  .wall .denied { position: absolute; left: 14%; top: 30%; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: #ff7b7b; }
+  /* 6: a window goes dark */
+  .city { background: linear-gradient(180deg, #0b0a18, #1d1838 70%); }
+  .tower { position: absolute; left: 34%; bottom: 0; width: 32%; height: 72%; background: #120f22; border: 3px solid #05040a; border-bottom: 0;
+    background-image: linear-gradient(90deg, transparent 0 12%, rgba(240,192,96,.75) 12% 24%, transparent 24% 38%, rgba(240,192,96,.75) 38% 50%, transparent 50% 64%, rgba(240,192,96,.75) 64% 76%, transparent 76%);
+    background-size: 100% 26px; background-repeat: repeat-y; background-position: 0 12px; }
+  .tower .last { position: absolute; left: 64%; top: 38px; width: 12%; height: 12px; background: #f0c060; box-shadow: 0 0 14px #f0c060; }
+  .p.seen .tower .last { animation: out 1.2s 1.6s forwards; }
+  @keyframes out { to { background: #120f22; box-shadow: none; } }
+  .moon { position: absolute; right: 12%; top: 12%; width: 46px; height: 46px; border-radius: 50%; box-shadow: -10px 4px 0 0 #e8e2ff; }
+  /* 7: the INDEX */
+  .later { background: linear-gradient(180deg, #2b4a3a, #183026); }
+  .sun { position: absolute; left: 50%; top: -60px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,180,.45), transparent 65%); }
+  .kid { position: absolute; right: 16%; bottom: 0; width: 15%; height: 46%; z-index: 2; }
+  .indexdev { position: absolute; z-index: 3; width: 44px; height: 60px; border-radius: 6px; background: #c84a3a; border: 3px solid #17121f; box-shadow: inset 0 0 0 4px #e8705e; }
+  .indexdev::before { content: ""; position: absolute; left: 6px; right: 6px; top: 8px; height: 18px; background: #9ff0d0; border: 2px solid #17121f; }
+  .end { text-align: center; padding: 10px 0 70px; }
+  .end p { color: var(--dim); max-width: 60ch; margin: 0 auto 18px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap intro">
+    <p class="kicker">The story so far</p>
+    <h2>What happened to Crystal</h2>
+    <p class="lede">CRYSTAL CLEAR built the INDEX you carry all game. This is some of why. It is told in pictures, and not all of it is told.</p>
+  </div>
+  <div class="wrap">
+    <div class="comic">
+      <div class="p w4 lab dots">
+        <div class="screenglow"></div><div class="starr"></div><div class="floor"></div>
+        <img class="fig" src="/img/cast/crystal.png" alt="CRYSTAL CLEAR, a golden fox in a lab coat" style="left:6%;height:88%">
+        <div class="cap tl">Crystal spent her whole career arguing one thing about machines.</div>
+        <div class="say r" style="left:34%;top:20%">Look again. It isn't only answering. It's noticing.</div>
+      </div>
+      <div class="p w2 desk dots">
+        <div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="stamp">DECLINED</div>
+        <div class="cap bl">Nobody funded that.</div>
+      </div>
+      <div class="p w3 door3 dots">
+        <div class="doorway"></div>
+        <svg class="shadowman" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-label="A man in the doorway, against the light">
+          <path d="M22 46 h56 l-6 -8 h-44 z M34 38 q0 -26 16 -26 q16 0 16 26 z" fill="#0d0a14"/>
+          <ellipse cx="50" cy="60" rx="15" ry="17" fill="#0d0a14"/>
+          <path d="M28 82 q22 -10 44 0 l10 120 q-6 6 -12 4 l-4 92 h-14 l-2 -80 l-2 80 h-14 l-4 -92 q-6 2 -12 -4 z" fill="#0d0a14"/>
+        </svg>
+        <img class="fig" src="/img/cast/scorn.png" alt="A red cobra in a grey three-piece suit, smiling" style="right:4%;height:92%">
+        <div class="cap tl">One day someone she knew brought a friend to her lab.</div>
+        <div class="say r" style="right:30%;top:30%">Delighted! Truly. I've heard <i>so</i> much.</div>
+      </div>
+      <div class="p w3 file dots">
+        <div class="folder"><b>FITNESS FOR WORK</b>
+          <span class="line" style="top:34%"></span><span class="line" style="top:42%"></span><span class="line" style="top:50%;right:30%"></span><span class="line" style="top:58%"></span>
+          <span class="sig"></span><span class="stampc">COMPLETE</span></div>
+        <div class="cap br">The file reached him complete. Signing complete files was his job.</div>
+      </div>
+      <div class="p w4 rain dots">
+        <div class="wall"><span class="denied">ACCESS REVOKED</span><span class="reader"></span></div>
+        <div class="floor"></div>
+        <img class="fig" src="/img/cast/crystal.png" alt="Crystal, outside, in the rain" style="left:12%;height:76%;filter:brightness(.62) saturate(.7)">
+        <div class="cap tl">She was removed from her own building before her work was finished.</div>
+      </div>
+      <div class="p w2 city dots">
+        <div class="moon"></div><div class="tower"><span class="last"></span></div>
+        <div class="cap bl">The paperwork was dated. What happened to the work was not.</div>
+      </div>
+      <div class="p w6 later dots" style="min-height:340px">
+        <div class="sun"></div><div class="floor"></div>
+        <img class="fig" src="/img/cast/crystal.png" alt="Crystal, years later" style="left:20%;height:84%">
+        <span class="indexdev" style="left:calc(20% + 150px);bottom:42%"></span>
+        <svg class="kid" viewBox="0 0 60 140" preserveAspectRatio="xMidYMax meet" aria-label="You">
+          <path d="M14 26 h32 l-4 -6 h-24 z M20 20 q0 -16 10 -16 q10 0 10 16 z" fill="#0f1d17"/>
+          <circle cx="30" cy="34" r="10" fill="#0f1d17"/>
+          <path d="M18 48 q12 -6 24 0 l6 52 h-6 l-2 38 h-8 l-2 -30 l-2 30 h-8 l-2 -38 h-6 z" fill="#0f1d17"/>
+        </svg>
+        <div class="cap tl">So, later, she built something they would have to take seriously.</div>
+        <div class="say l" style="left:38%;top:16%">This is the INDEX. It measures everything it can.</div>
+        <div class="cap br">She has never said why. Nobody tells you either.</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap end">
+    <p>The rest is in the game: in dated documents and an undated ruin, in what people say and what they leave out. Some of it you will work out. Some of it you may not want to.</p>
+    <div class="btns" style="justify-content:center"><a class="btn hot" href="/play/">Play it</a><a class="btn" href="/library/">The LIBRARY</a></div>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+  // panels arrive as they are reached
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }); }, { threshold: .25 });
+  document.querySelectorAll(".p").forEach(function (p) { io.observe(p); });
+</script>
+</body>
+</html>

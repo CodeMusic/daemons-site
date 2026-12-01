@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The LIBRARY -- DAEMONS</title>
+<meta name="description" content="A shelf of books, most of them dark. A few are lit. Open one.">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .intro { text-align: center; padding: 56px 0 10px; }
+  .intro .lede { margin: 0 auto; }
+  .case { margin: 34px auto 80px; max-width: 980px; padding: 18px 18px 6px; border-radius: 10px;
+    background: linear-gradient(180deg, #2a1d18, #1b1310); box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 0 0 6px #3a2820, inset 0 0 0 8px #120c0a; }
+  .shelf { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 210px; padding: 0 10px; margin-bottom: 16px;
+    border-bottom: 14px solid #4a3326; box-shadow: 0 14px 0 -2px #23170f, inset 0 -40px 60px rgba(0,0,0,.45); overflow: hidden; }
+  .spine { position: relative; flex: 0 0 auto; border: 0; padding: 0; border-radius: 3px 3px 1px 1px; cursor: default;
+    background: var(--c); box-shadow: inset -3px 0 0 rgba(0,0,0,.35), inset 3px 0 0 rgba(255,255,255,.06); filter: brightness(.38) saturate(.6); }
+  .spine::before, .spine::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.08); }
+  .spine::before { top: 10%; } .spine::after { bottom: 8%; }
+  .spine .scrawl { position: absolute; left: 50%; top: 18%; bottom: 18%; width: 3px; transform: translateX(-50%); border-radius: 2px;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,.16) 0 5px, transparent 5px 8px); filter: blur(1.2px); }
+  .spine.lit { cursor: pointer; filter: none; animation: glow 3.6s ease-in-out infinite; }
+  .spine.lit .scrawl { display: none; }
+  .spine.lit span { position: absolute; inset: 14% 0; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 800; font-size: 11px; letter-spacing: .14em; color: #fff; text-shadow: 0 0 8px var(--g); white-space: nowrap; }
+  .spine.lit:hover, .spine.lit:focus-visible { transform: translateY(-8px); outline: none; }
+  .spine.lit { transition: transform .25s; }
+  .spine.lit.out { visibility: hidden; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 14px 1px var(--g), inset -3px 0 0 rgba(0,0,0,.3); } 50% { box-shadow: 0 0 30px 6px var(--g), inset -3px 0 0 rgba(0,0,0,.3); } }
+  .hint { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--faint); margin-top: -50px; margin-bottom: 70px; }
+  @media (max-width: 640px) { .shelf { height: 176px; gap: 2px; } .spine.lit span { font-size: 8.5px; letter-spacing: .06em; } }
+
+  /* the reader: a book grows out of the shelf */
+  .reader { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8,6,16,0); transition: background .5s; perspective: 2200px; }
+  .reader[hidden] { display: none; }
+  .reader.on { background: rgba(8,6,16,.82); }
+  .holder { position: relative; transition: transform .7s cubic-bezier(.2,.9,.25,1), opacity .5s; transform-style: preserve-3d; }
+  .book { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.9,.3,1); }
+  .book.open.spread { transform: translateX(calc(var(--w) / 2)); }
+  .leaf, .cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.35,.85,.3,1); }
+  .leaf.turned, .cover.turned { transform: rotateY(-180deg); }
+  .single .cover.turned { transform: rotateY(-180deg); opacity: 0; transition: transform 1s cubic-bezier(.35,.85,.3,1), opacity .5s .5s; }
+  .single .leaf.turned { transform: rotateY(-180deg); opacity: 0; transition: transform 1s cubic-bezier(.35,.85,.3,1), opacity .4s .55s; }
+  .face, .rear { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .rear { transform: rotateY(180deg); }
+  .cover .face { border-radius: 2px 8px 8px 2px; box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 6px 0 10px rgba(0,0,0,.4); background: var(--c); }
+  .page { background: #f3ead6; color: #2b2233; border-radius: 0 6px 6px 0; box-shadow: inset 14px 0 22px -12px rgba(60,40,20,.35); container-type: size; }
+  .rear.page { border-radius: 6px 0 0 6px; box-shadow: inset -14px 0 22px -12px rgba(60,40,20,.35); }
+  .page .in { position: absolute; inset: 8cqh 9cqw 9cqh; font-family: var(--serif); font-size: 4.4cqw; line-height: 1.5; overflow: hidden; }
+  .page .no { position: absolute; bottom: 3.4cqh; left: 0; right: 0; text-align: center; font-family: var(--serif); font-size: 3.4cqw; color: #9a8a74; }
+  .page h3 { font-family: var(--mono); font-size: 6cqw; letter-spacing: .06em; line-height: 1.25; margin: 22cqh 0 4cqh; text-align: center; }
+  .page h4 { font-family: var(--mono); font-size: 4.2cqw; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 2.4cqh; color: #5a3f7a; }
+  .page p { margin: 0 0 2.6cqh; }
+  .page .it { font-style: italic; text-align: center; }
+  .page .big { font-size: 5.6cqw; line-height: 1.38; }
+  .page .pull { font-size: 5.8cqw; font-style: italic; text-align: center; margin-top: 6cqh; color: #5a3f7a; }
+  .page .small { font-family: var(--mono); font-size: 3.3cqw; letter-spacing: .16em; color: #8c7a63; }
+  .page .chalk { font-family: var(--mono); font-size: 4cqw; line-height: 1.45; background: #23332b; color: #e9f2e4; padding: 4cqw 5cqw; border-radius: 4px; box-shadow: inset 0 0 0 3px #4e3a28; }
+  .page .greek { font-size: 13cqw; margin: 0 0 4cqh; }
+  .page .plate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2cqh; }
+  .page .plate p { margin: 0; }
+  .page .plate.pic img { width: 62cqw; image-rendering: pixelated; }
+  .page ol.floors { margin: 0; padding-left: 7cqw; font-family: var(--mono); font-size: 4cqw; line-height: 1.9; letter-spacing: .06em; }
+  .page ol.floors i { font-family: var(--serif); color: #8c7a63; letter-spacing: 0; }
+  .page a { color: #6a3fa0; }
+  /* the rumour: emerald letters on the dark, never translated */
+  .book.latin .page { background: radial-gradient(circle at 50% 40%, #13241f, #070d0b 80%); color: var(--emerald); box-shadow: inset 14px 0 22px -12px rgba(0,0,0,.8); }
+  .book.latin .rear.page { box-shadow: inset -14px 0 22px -12px rgba(0,0,0,.8); }
+  .book.latin .page .no { color: #1f5a40; }
+  .page .lat { font-family: "Trajan Pro", "Cinzel", "Times New Roman", serif; font-size: 6.4cqw; letter-spacing: .16em; line-height: 1.7; text-align: center; margin-top: 18cqh;
+    text-shadow: 0 0 6px rgba(63,220,143,.75), 0 0 18px rgba(63,220,143,.35); animation: letters 5s ease-in-out infinite; }
+  .page .lat.long { font-size: 5cqw; margin-top: 8cqh; letter-spacing: .12em; }
+  .page .lat.small { font-size: 3.6cqw; margin-top: 4cqh; opacity: .7; }
+  .page .plate .lat { margin-top: 0; font-size: 9cqw; }
+  @keyframes letters { 50% { text-shadow: 0 0 10px rgba(63,220,143,.95), 0 0 30px rgba(120,150,255,.45); } }
+
+  /* covers */
+  .cv { position: absolute; inset: 0; }
+  .cv.img { background-size: cover; background-position: center; image-rendering: pixelated; }
+  .cv.guide { background: #1e2329; display: flex; flex-direction: column; align-items: center; padding-top: 9%; color: #e7f3ff; container-type: size; }
+  .cv.guide .t1 { font-family: var(--mono); font-weight: 700; font-size: 5.6cqw; text-align: center; letter-spacing: .1em; line-height: 1.3; }
+  .cv.guide .t2 { font-family: var(--mono); font-weight: 900; font-size: 10cqw; letter-spacing: .08em; margin: 2% 0 6%; }
+  .cv.guide img { width: 92%; image-rendering: pixelated; border-top: 2px solid #3fa7d6; padding-top: 6%; }
+  .cv.latin { background: radial-gradient(circle at 50% 42%, #173b2f, #06110d 72%); color: var(--emerald); display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: size;
+    font-family: "Trajan Pro", "Cinzel", "Times New Roman", serif; text-shadow: 0 0 10px rgba(63,220,143,.8); }
+  .cv.latin .ring { position: absolute; width: 70cqw; height: 70cqw; border-radius: 50%; border: 1px solid rgba(63,220,143,.4); box-shadow: 0 0 40px rgba(63,220,143,.18) inset; animation: turn 60s linear infinite;
+    background: conic-gradient(from 0deg, transparent 0 48%, rgba(63,220,143,.25) 49% 51%, transparent 52%); }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .cv.latin .t1 { font-size: 10cqw; letter-spacing: .3em; position: relative; }
+  .cv.latin .t2 { font-size: 18cqw; letter-spacing: .2em; position: relative; }
+  .cv.latin .t3 { font-size: 4.6cqw; letter-spacing: .3em; margin-top: 6%; position: relative; opacity: .8; }
+
+  .x { position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #1b1533; color: var(--ink);
+    font-size: 18px; line-height: 1; cursor: pointer; z-index: 5; opacity: 0; transition: opacity .4s .5s; transform: translateZ(40px); }
+  .reader.on .x { opacity: 1; }
+  .holder.wide .x { right: calc(-14px - var(--w) / 2); transition: opacity .4s .5s, right .9s cubic-bezier(.3,.9,.3,1); }
+  .controls { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 10px; opacity: 0; transition: opacity .4s; }
+  .reader.ready .controls { opacity: 1; }
+  .controls .btn[disabled] { opacity: .35; pointer-events: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap intro">
+    <p class="kicker">The LIBRARY</p>
+    <h2>Most of these are dark</h2>
+    <p class="lede">You can see they are there. You cannot make out their names, not yet. A few are lit. Open one.</p>
+  </div>
+  <div class="wrap"><div class="case" id="case"></div></div>
+  <p class="hint">THE LIT ONES OPEN &middot; MORE WILL LIGHT</p>
+</main>
+<div class="reader" id="reader" hidden>
+  <div class="holder" id="holder"><button class="x" id="x" aria-label="Close the book">&times;</button><div class="book" id="book"></div></div>
+  <div class="controls"><button class="btn" id="prev" aria-label="Previous page">&lsaquo;</button><button class="btn hot" id="next">Next page &rsaquo;</button></div>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/books.js"></script>
+<script>
+(function () {
+  var D = window.DAEMONS, BOOKS = window.BOOKS;
+  var COLORS = ["#5a2a2a", "#2a3d5a", "#3d4a2a", "#4a2a4a", "#2a4a46", "#5a4a2a", "#3a2a5a", "#4a3a30", "#26302e", "#523a44", "#2e2e40", "#44302a"];
+  // The same shelf every time: the dark books are seeded, so a visitor who comes back finds them where they were
+  var r = D.dayRng("shelf", "always");
+  var narrow = window.innerWidth < 640;
+  var perShelf = narrow ? 13 : 22, shelves = narrow ? 6 : 4;
+  var caseEl = document.getElementById("case");
+  var byId = {};
+  BOOKS.forEach(function (b) { byId[b.id] = b; });
+  var litOnShelf = { 0: ["guide", "word"], 1: ["subtle", "rumour"], 2: ["textbook"] };
+  for (var s = 0; s < shelves; s++) {
+    var shelf = document.createElement("div");
+    shelf.className = "shelf";
+    var want = litOnShelf[s] || [];
+    if (narrow) want = ({ 0: ["guide"], 1: ["word"], 2: ["subtle"], 3: ["rumour"], 4: ["textbook"] })[s] || [];
+    var spots = want.map(function (_, k) { return Math.floor((k + 1) * perShelf / (want.length + 1)) + Math.floor(r() * 3) - 1; });
+    for (var i = 0; i < perShelf; i++) {
+      var k = spots.indexOf(i);
+      var b = document.createElement("button");
+      b.className = "spine";
+      var h = 62 + Math.floor(r() * 34), w = 20 + Math.floor(r() * 18);
+      if (k >= 0) {
+        var book = byId[want[k]];
+        b.className = "spine lit";
+        b.style.setProperty("--c", book.spineColor);
+        b.style.setProperty("--g", book.glow);
+        b.style.height = "92%"; b.style.width = (narrow ? 30 : 36) + "px";
+        b.innerHTML = "<span>" + D.esc(book.spine) + "</span>";
+        b.setAttribute("aria-label", "Open " + book.spine);
+        b.dataset.book = book.id;
+        b.onclick = function () { open(this); };
+      } else {
+        b.style.setProperty("--c", COLORS[Math.floor(r() * COLORS.length)]);
+        b.style.height = h + "%"; b.style.width = w + "px";
+        b.innerHTML = '<i class="scrawl"></i>';
+        b.setAttribute("aria-label", "A book too dark to read");
+        b.tabIndex = -1;
+        if (r() < .18) b.style.transform = "rotate(" + (r() < .5 ? -4 : 4) + "deg)";
+      }
+      shelf.appendChild(b);
+    }
+    caseEl.appendChild(shelf);
+  }
+
+  // ---- reading ----
+  var reader = document.getElementById("reader"), holder = document.getElementById("holder"), bookEl = document.getElementById("book");
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  var state = null;
+
+  function build(book, spread) {
+    var W, H;
+    var vw = window.innerWidth, vh = window.innerHeight - 140;
+    if (spread) { W = Math.min(400, (vw - 120) / 2, vh / 1.42); } else { W = Math.min(420, vw - 56, vh / 1.42); }
+    H = W * 1.42;
+    bookEl.style.setProperty("--w", W + "px");
+    holder.style.setProperty("--w", W + "px");
+    bookEl.style.setProperty("--h", H + "px");
+    bookEl.style.setProperty("--c", book.spineColor);
+    bookEl.className = "book" + (spread ? " spread" : " single") + (book.latin ? " latin" : "");
+    bookEl.innerHTML = "";
+    var pages = book.pages, n = 0;
+    function page(html, rear) {
+      n++;
+      return '<div class="' + (rear ? "rear " : "face ") + 'page"><div class="in">' + html + '</div><div class="no">' + (n < 1 ? "" : book.latin ? roman(n) : n) + "</div></div>";
+    }
+    var leaves = [];
+    if (spread) {
+      // the cover's inside is the first left page; then each leaf carries a right page and, on its back, the next left one
+      for (var i = 1; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1] !== undefined ? pages[i + 1] : ""]);
+    } else {
+      for (var j = 0; j < pages.length; j++) leaves.push([pages[j], null]);
+    }
+    var z = leaves.length + 2;
+    // leaves, last at the bottom
+    leaves.forEach(function (lf, idx) {
+      var d = document.createElement("div");
+      d.className = "leaf";
+      d.style.zIndex = z - idx - 1;
+      n = spread ? idx * 2 : idx;
+      var html = page(lf[0], false);
+      if (spread) html += page(lf[1], true);
+      d.innerHTML = html;
+      d.onclick = function () { turn(1); };
+      bookEl.appendChild(d);
+    });
+    var c = document.createElement("div");
+    c.className = "cover";
+    c.style.zIndex = z;
+    n = -1;
+    c.innerHTML = '<div class="face">' + book.cover + "</div>" + (spread ? page(pages[0], true) : '<div class="rear"></div>');
+    c.onclick = function () { if (state && state.at === 0) turn(1); };
+    bookEl.insertBefore(c, bookEl.firstChild);
+    if (spread) {
+      // the inside of the back board, under every leaf
+      var end = document.createElement("div");
+      end.className = "leaf end";
+      end.style.zIndex = 0;
+      end.innerHTML = '<div class="face page"><div class="in"></div></div>';
+      bookEl.appendChild(end);
+    }
+    return { leaves: Array.prototype.slice.call(bookEl.querySelectorAll(".leaf:not(.end)")), cover: c, W: W, H: H, spread: spread };
+  }
+  function roman(n) {
+    var m = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]], s = "";
+    m.forEach(function (p) { while (n >= p[0]) { s += p[1]; n -= p[0]; } });
+    return s;
+  }
+
+  function open(spine) {
+    if (state) return;
+    var book = byId[spine.dataset.book];
+    var spread = window.innerWidth >= 760;
+    var b = build(book, spread);
+    reader.hidden = false;
+    // start the book at the spine, the size of the spine, then let it grow out
+    var sr = spine.getBoundingClientRect();
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2 - 20;
+    var dx = sr.left + sr.width / 2 - cx, dy = sr.top + sr.height / 2 - cy;
+    holder.style.transition = "none";
+    holder.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + (sr.height / b.H) + ") rotateY(-78deg)";
+    holder.style.opacity = "0.6";
+    spine.classList.add("out");
+    state = { book: book, spine: spine, b: b, at: 0 };
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        holder.style.transition = "";
+        holder.style.transform = "translateY(-20px)";
+        holder.style.opacity = "1";
+        reader.classList.add("on");
+        setTimeout(function () { turn(1); reader.classList.add("ready"); next.focus({ preventScroll: true }); }, 750);
+      });
+    });
+    sync();
+  }
+
+  // at = how many things have been turned: 0 closed, 1 the cover, then each leaf
+  function turn(dir) {
+    if (!state) return;
+    var b = state.b, total = b.leaves.length + 1;
+    if (dir > 0 && state.at < total) {
+      var el = state.at === 0 ? b.cover : b.leaves[state.at - 1];
+      // on a phone the last page stays: there is nothing under it
+      if (!b.spread && state.at > 0 && state.at === b.leaves.length) return;
+      el.classList.add("turned");
+      el.style.zIndex = 100 + state.at;
+      state.at++;
+      if (state.at === 1) { bookEl.classList.add("open"); if (b.spread) holder.classList.add("wide"); }
+    } else if (dir < 0 && state.at > 1) {
+      state.at--;
+      var e2 = b.leaves[state.at - 1];
+      e2.classList.remove("turned");
+      var base = b.leaves.length + 2;
+      setTimeout(function () { e2.style.zIndex = base - state.at; }, 500);
+    }
+    sync();
+  }
+  function sync() {
+    if (!state) return;
+    var b = state.b;
+    prev.disabled = state.at <= 1;
+    var last = state.at >= b.leaves.length + (b.spread ? 1 : 0);
+    next.disabled = last;
+    next.innerHTML = last ? "The end" : "Next page &rsaquo;";
+  }
+
+  function close() {
+    if (!state) return;
+    var st = state, b = st.b;
+    reader.classList.remove("ready");
+    // close the pages, then the cover, then send the book back to its place on the shelf
+    b.cover.style.zIndex = 999;
+    b.leaves.forEach(function (l) { l.classList.remove("turned"); });
+    b.cover.classList.remove("turned");
+    bookEl.classList.remove("open");
+    holder.classList.remove("wide");
+    setTimeout(function () {
+      var sr = st.spine.getBoundingClientRect();
+      var cx = window.innerWidth / 2, cy = window.innerHeight / 2 - 20;
+      holder.style.transform = "translate(" + (sr.left + sr.width / 2 - cx) + "px," + (sr.top + sr.height / 2 - cy) + "px) scale(" + (sr.height / b.H) + ") rotateY(-78deg)";
+      holder.style.opacity = "0";
+      reader.classList.remove("on");
+      setTimeout(function () {
+        reader.hidden = true;
+        st.spine.classList.remove("out");
+        bookEl.innerHTML = "";
+        document.body.style.overflow = "";
+        state = null;
+        st.spine.focus({ preventScroll: true });
+      }, 700);
+    }, st.at > 0 ? 650 : 0);
+  }
+
+  document.getElementById("x").onclick = function (e) { e.stopPropagation(); close(); };
+  reader.addEventListener("click", function (e) { if (!holder.contains(e.target) && !e.target.closest(".controls")) close(); });
+  next.onclick = function () { turn(1); };
+  prev.onclick = function () { turn(-1); };
+  document.addEventListener("keydown", function (e) {
+    if (!state) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") turn(1);
+    if (e.key === "ArrowLeft") turn(-1);
+  });
+  // a swipe turns the page on a phone
+  var sx = null;
+  reader.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  reader.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var d = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(d) > 50) turn(d < 0 ? 1 : -1);
+  });
+})();
+</script>
+</body>
+</html>
