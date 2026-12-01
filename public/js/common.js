@@ -80,4 +80,8 @@
     "2004 handheld game. This site never offers the game itself: you patch a cartridge you own. The daemons, words and pictures here are the project's own, " +
     'and every word is a draft. <span class="draft">DRAFT &middot; ' + today() + "</span></p></div>";
   document.body.appendChild(foot);
+
+  var con = document.createElement("script");
+  con.src = "/js/console.js";
+  document.body.appendChild(con);
 })();
