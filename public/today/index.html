@@ -143,6 +143,7 @@
       document.getElementById("draw").onclick = drawDay;
     }
     veil.onclick = reveal;
+    if (location.hash === "#cards") { reveal(); setTimeout(drawDay, 400); }
 
     function tick() {
       var s = "A NEW DAEMON IN " + D.untilTomorrow().toUpperCase() + " (TORONTO MIDNIGHT)";

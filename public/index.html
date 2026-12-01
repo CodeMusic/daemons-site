@@ -30,7 +30,7 @@
   .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
   .ed { padding: 26px; border-radius: 14px; position: relative; overflow: hidden; }
   .ed h3 { font-family: var(--mono); letter-spacing: .2em; font-size: 22px; }
-  .ed p { color: var(--dim); margin: 0; }
+  .ed p { color: var(--dim); margin: 0; padding-right: 100px; }
   .ed.content { background: linear-gradient(160deg, rgba(206,70,70,.32), rgba(31,24,64,.9) 70%); border: 1px solid rgba(206,70,70,.5); }
   .ed.context { background: linear-gradient(160deg, rgba(70,100,176,.36), rgba(31,24,64,.9) 70%); border: 1px solid rgba(70,100,176,.55); }
   .ed .sprite { position: absolute; right: 14px; bottom: 10px; width: 96px; opacity: .9; }
@@ -227,7 +227,7 @@
       zoo.innerHTML = "";
       D.shuffle(r, mons).slice(0, 24).forEach(function (m) {
         var b = document.createElement("button");
-        b.innerHTML = '<img src="/img/daemons/' + m.img + '.png" alt="" loading="lazy">' + D.esc(m.name);
+        b.innerHTML = '<img src="/img/daemons/' + m.img + '.png" alt="">' + D.esc(m.name);
         b.onclick = function () {
           [].forEach.call(zoo.children, function (x) { x.setAttribute("aria-pressed", "false"); });
           b.setAttribute("aria-pressed", "true");

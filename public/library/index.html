@@ -321,6 +321,20 @@
     if (e.key === "ArrowRight") turn(1);
     if (e.key === "ArrowLeft") turn(-1);
   });
+  // a link can open a book: /library/#subtle (and #subtle/3 turns to its third spread)
+  function fromHash() {
+    var m = /^#(\w+)(?:\/(\d+))?$/.exec(location.hash);
+    var sp = m && document.querySelector('.spine.lit[data-book="' + m[1] + '"]');
+    if (!sp || state) return;
+    sp.scrollIntoView({ block: "center" });
+    setTimeout(function () {
+      open(sp);
+      var n = +(m[2] || 0);
+      for (var i = 0; i < n; i++) setTimeout(function () { turn(1); }, 1500 + i * 350);
+    }, 300);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
   // a swipe turns the page on a phone
   var sx = null;
   reader.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
