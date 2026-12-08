@@ -7,6 +7,7 @@
   // The public sites, and what each one is. No machine names, ports or addresses: only what a visitor could open.
   var SITES = [
     ["daemons.codemusic.ca", "open", "DAEMONS' front door: today's daemon and its cards, the LIBRARY, the story, how to play"],
+    ["blog.daemons.codemusic.ca", "open", "THE BLOG: what is being thought and made"],
     ["dashboard.daemons.codemusic.ca", "sign-in", "EUDAIMONIA: where the work is kept, every lane's tickets and spaces"],
     ["downdrift.daemons.codemusic.ca", "sign-in", "THE DOWNDRIFT STUDIO"],
     ["play.daemons.codemusic.ca", "sign-in", "the game in a browser, for testers"],

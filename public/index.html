@@ -79,7 +79,8 @@
   .door p { color: var(--dim); margin: 0; max-width: 30ch; position: relative; z-index: 1; }
   .door .art { position: absolute; right: -6px; bottom: -6px; height: 130px; opacity: .9; }
   .door .go { position: absolute; left: 22px; bottom: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--subtle); }
-  @media (max-width: 820px) { .doors { grid-template-columns: 1fr; } }
+  .doors.two { grid-template-columns: 1fr 1fr; } .doors.two .door { min-height: 172px; }
+  @media (max-width: 820px) { .doors, .doors.two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -163,6 +164,11 @@
         <a class="card door" href="/today/"><h3>TODAY</h3><p id="todayLine">One daemon a day, the same for everyone. Then the day's cards.</p><img class="art px" id="todayArt" alt=""><span class="go">OPEN &rarr;</span></a>
         <a class="card door" href="/library/"><h3>THE LIBRARY</h3><p>A shelf of books, most of them dark. A few are lit. Open one.</p><img class="art" src="/img/books/word.png" alt="" style="height:150px"><span class="go">ENTER &rarr;</span></a>
         <a class="card door" href="/story/"><h3>THE STORY</h3><p>What happened to CRYSTAL CLEAR, who built the INDEX. Told in pictures, not in full.</p><img class="art" src="/img/cast/crystal.png" alt="" style="height:170px"><span class="go">READ &rarr;</span></a>
+      </div>
+      <h2 style="margin-top:48px">Past the gate</h2>
+      <div class="doors two">
+        <a class="card door" href="https://blog.daemons.codemusic.ca/"><h3>THE BLOG</h3><p>What is being thought, made and argued with.</p><span class="go">READ &rarr;</span></a>
+        <a class="card door" href="https://dashboard.daemons.codemusic.ca/"><h3>THE DASHBOARD</h3><p>Where the work is kept, and the daemons who do it.</p><span class="go">SIGN IN &rarr;</span></a>
       </div>
     </div>
   </section>
