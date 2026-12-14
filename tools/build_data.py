@@ -86,6 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--daemons", default=os.path.join(ROOT, "..", "DAEMONS"))
     ap.add_argument("--companion", default=os.path.join(ROOT, "..", "daemons-companion"))
+    ap.add_argument("--eudaimonia", default=os.path.join(ROOT, "..", "daemons-eudaimonia"))
     a = ap.parse_args()
     D, C = os.path.abspath(a.daemons), os.path.abspath(a.companion)
     subprocess.run(["git", "-C", C, "fetch", "-q", "origin"], check=True)
@@ -115,6 +116,17 @@ def main():
         })
     write_json("data/daemons.json", out)
     write_json("data/types.json", {t: {"clause": CLAUSE[t], "rgb": COLOR[t]} for t in CLAUSE})
+
+    # THE d-SUITE (2026-12-14): EUDAIMONIA keeps the one list of the house's apps (web/apps.json); every launcher draws
+    # from it, this one too. Read at origin/main, as the companion is.
+    E = os.path.abspath(a.eudaimonia)
+    subprocess.run(["git", "-C", E, "fetch", "-q", "origin"], check=True)
+    apps = json.loads(git_show(E, "web/apps.json"))
+    for row in apps["apps"]:
+        if not os.path.exists(os.path.join(PUB, "img", "daemons", row["face"]["img"] + ".png")):
+            sys.exit(f"apps.json: {row['id']}'s face {row['face']['img']} is not among the daemons")
+    write_json("data/apps.json", apps)
+    print(f"apps: {len(apps['apps'])}")
     print(f"daemons: {len(out)}")
 
     # The deck: the companion's arcana, each face with its daemon drawn on it (C-272, C-313)
