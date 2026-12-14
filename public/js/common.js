@@ -68,6 +68,8 @@
     links.map(function (l) { return '<a href="' + l[0] + '"' + (here === l[0] ? ' aria-current="page"' : "") + (l[0] === "/" ? ' class="home"' : "") + ">" + l[1] + "</a>"; }).join("") +
     "</nav></div>";
   document.body.insertBefore(bar, document.body.firstChild);
+  // THE d-SUITE (2026-12-14): the launcher of every app, in the bar of every page (suite.js)
+  var suite = document.createElement("script"); suite.src = "/js/suite.js"; suite.defer = true; document.head.appendChild(suite);
 
   var foot = document.createElement("footer");
   foot.innerHTML = '<div class="wrap"><div class="cols">' +
