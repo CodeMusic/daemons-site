@@ -1,5 +1,5 @@
-// THE d-SUITE (the user, 2026-12-14): the launcher on the front door. A button of nine dots in the bar opens a panel of
-// every app of the house, read from /data/apps.json (copied in from EUDAIMONIA by tools/build_data.py), with PRAXIS's orb
+// THE d-SUITE (the user, 2026-12-14): the launcher on the front door. A hexagon in the bar opens THE HIVE, a panel of
+// every app of the house, each a hexagon cell, read from /data/apps.json (copied in from EUDAIMONIA by tools/build_data.py), with PRAXIS's orb
 // at its middle, as on EUDAIMONIA's HOME. The front door never knows who is signed in: an app for members shows a lock and
 // leads to EUDAIMONIA's sign-in. The same list fills THE d-SUITE row on the home page. Every word DRAFT.
 (function () {
@@ -30,7 +30,7 @@
     var e = el(t.href ? "a" : "div", "suite-tile" + (t.orb ? " orb-tile" : "") + (t.locked ? " locked" : "") + (t.soon ? " soon" : ""));
     if (t.href) e.href = t.href;
     if (t.orb) { var ring = el("span", "suite-orb"); ring.append(el("i", null, "01"), el("i", null, "♫")); e.append(ring); }
-    else { var img = document.createElement("img"); img.src = t.face; img.alt = ""; img.width = 48; img.height = 48; img.loading = "lazy"; img.className = "px"; e.append(img); }
+    else { var img = document.createElement("img"); img.src = t.face; img.alt = ""; img.loading = "lazy"; img.className = "px"; e.append(img); }
     e.append(el("b", null, t.name), el("span", null, t.line));
     if (t.locked) e.setAttribute("aria-label", t.name + ": for members, sign in to open");
     return e;
@@ -44,7 +44,7 @@
       var button = el("button", "suite-open");
       button.type = "button"; button.title = "THE d-SUITE";
       button.setAttribute("aria-label", "THE d-SUITE: every app"); button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "suite-panel");
-      for (var i = 0; i < 9; i++) button.append(document.createElement("i"));
+      button.append(el("i"), el("b"));
       var panel = el("div", "suite-panel"); panel.id = "suite-panel"; panel.hidden = true;
       panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "THE d-SUITE");
       var head = el("div", "suite-head"), signin = el("a", null, "SIGN IN");
@@ -65,7 +65,7 @@
       wrap.append(button);
       wrap.append(panel);
     }
-    // the row on the home page, for a newcomer who does not know what the nine dots mean
+    // the row on the home page, for a newcomer who does not know what the hexagon means
     var row = document.getElementById("suite-row");
     if (row) list.forEach(function (t) { row.append(tile(t)); });
   }).catch(function () { /* no list, no launcher: the page is whole without it */ });
