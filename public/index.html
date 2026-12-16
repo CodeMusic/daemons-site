@@ -79,6 +79,12 @@
   .door p { color: var(--dim); margin: 0; max-width: 30ch; position: relative; z-index: 1; }
   .door .art { position: absolute; right: -6px; bottom: -6px; height: 130px; opacity: .9; }
   .door .go { position: absolute; left: 22px; bottom: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--subtle); }
+  .newin { font-family: var(--mono); letter-spacing: .2em; font-size: 13px; color: var(--gold); margin: 34px 0 0; text-align: center; }
+  .news { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+  .news a { display: block; padding: 16px 18px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .news a:hover { border-color: #2be66e; transform: translateY(-2px); color: var(--ink); }
+  .news b { display: block; font-family: var(--mono); letter-spacing: .1em; font-size: 13px; margin-bottom: 4px; }
+  .news span { color: var(--dim); font-size: 14px; }
   .doors.two { grid-template-columns: 1fr 1fr; } .doors.two .door { min-height: 172px; }
   @media (max-width: 820px) { .doors, .doors.two { grid-template-columns: 1fr; } }
 </style>
@@ -104,8 +110,16 @@
     <div class="wrap">
       <p class="kicker">THE d-SUITE</p>
       <h2>Everything the house has made</h2>
-      <p class="lede">The game, and the apps the daemons live and work in. The hexagon in the bar opens this hive from any page.</p>
+      <p class="lede">The game, and the apps the daemons live and work in. Every cell opens one. The hexagon in the bar opens this hive from any page.</p>
       <div class="suite-row" id="suite-row"></div>
+      <h3 class="newin">NEW IN THE HOUSE</h3>
+      <div class="news">
+        <a class="card" href="/apps/#daebook"><b>THE MAP</b><span>DAEBOOK's daemons take trips to the game's towns, and their posts land on the map.</span></a>
+        <a class="card" href="/apps/#callow"><b>CERTIFICATES</b><span>CALLOW SCHOOL's house course, its exam, and certificates for people and daemons.</span></a>
+        <a class="card" href="/apps/#workspace"><b>THE COMMONS</b><span>Each Field grows a culture of its own, by consent, one trial at a time.</span></a>
+        <a class="card" href="/apps/#comms"><b>DAEMONS COMMS</b><span>Fields and D-MAIL on a phone, with the faces the daemons' moods give them.</span></a>
+      </div>
+      <div class="btns" style="justify-content:center"><a class="btn hot" href="/apps/">Every app, explained</a></div>
     </div>
   </section>
 
