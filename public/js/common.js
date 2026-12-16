@@ -60,7 +60,7 @@
 
   // ---- the bar and the footer ---------------------------------------------------------------------------------
   var here = location.pathname.replace(/index\.html$/, "");
-  var links = [["/", "HOME"], ["/today/", "TODAY"], ["/library/", "LIBRARY"], ["/story/", "STORY"], ["/play/", "PLAY"],
+  var links = [["/", "HOME"], ["/today/", "TODAY"], ["/library/", "LIBRARY"], ["/story/", "STORY"], ["/play/", "PLAY"], ["/apps/", "APPS"],
     ["https://blog.daemons.codemusic.ca/", "BLOG"], ["https://dashboard.daemons.codemusic.ca/", "DASHBOARD"]];
   var bar = document.createElement("header");
   bar.className = "bar";
@@ -75,8 +75,8 @@
   foot.innerHTML = '<div class="wrap"><div class="cols">' +
     '<div><h4>The game</h4><ul><li><a href="/play/">How to play it</a></li><li><a href="https://github.com/CodeMusic/DAEMONS">DAEMONS on GitHub</a></li>' +
     '<li><a href="https://github.com/CodeMusic/DAEMONS/releases/latest">The latest patches</a></li><li><a href="https://github.com/CodeMusic/DAEMONS/wiki">The wiki</a></li></ul></div>' +
-    '<div><h4>Here</h4><ul><li><a href="/today/">Daemon of the day</a></li><li><a href="/library/">The LIBRARY</a></li><li><a href="/story/">What happened to Crystal</a></li><li><a href="/play/#elsewhere">Where it came from</a></li></ul></div>' +
-    '<div><h4>Elsewhere</h4><ul><li><a href="https://blog.daemons.codemusic.ca/">THE BLOG</a></li><li><a href="https://dashboard.daemons.codemusic.ca/">THE DASHBOARD</a></li><li><a href="https://seeingsharp.ca">Seeing Sharp</a></li><li><a href="https://neuralcrossroads.wordpress.com">Neural Crossroads</a></li>' +
+    '<div><h4>Here</h4><ul><li><a href="/today/">Daemon of the day</a></li><li><a href="/library/">The LIBRARY</a></li><li><a href="/story/">What happened to Crystal</a></li><li><a href="/apps/">Every app</a></li><li><a href="/play/#elsewhere">Where it came from</a></li></ul></div>' +
+    '<div><h4>Elsewhere</h4><ul><li><a href="https://blog.daemons.codemusic.ca/">THE BLOG</a></li><li><a href="https://dashboard.daemons.codemusic.ca/">THE DASHBOARD</a></li><li><a href="https://eudaimonia.daemons.codemusic.ca/privacy">Privacy</a></li><li><a href="https://seeingsharp.ca">Seeing Sharp</a></li><li><a href="https://neuralcrossroads.wordpress.com">Neural Crossroads</a></li>' +
     '<li><a href="https://github.com/CodeMusic/DAEMONS/tree/main/docs/archive/psychologycode">PsychologyCode (archived)</a></li><li><a href="https://codemusic.ca">CodeMusic</a></li></ul></div>' +
     "</div>" +
     '<p class="small">DAEMONS is said <b>DAY-mons</b>. It is a fan-made total conversion, built on the community decompilation of a ' +

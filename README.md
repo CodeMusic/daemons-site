@@ -12,6 +12,7 @@ about minds. The game, its design bible and its tools live at [CodeMusic/DAEMONS
 | `/library/` | **The LIBRARY**: a shelf of dark books and five lit ones, which grow out of the shelf, open, turn their pages and close again |
 | `/story/` | **What happened to Crystal**: a comic, told in pictures and not in full |
 | `/play/` | How to play (patch a cartridge you own) and where the ideas came from |
+| `/apps/` | **Every app, explained**: one section for each cell of THE HIVE (DAEBOOK, CALLOW SCHOOL, COMMS, the WORKSPACE, PRAXIS, EUDAIMONIA, the COMPANION, THE TIINY, EMBODIED, the game); the phone apps' cells land on their section |
 
 **Every word on the site is a DRAFT** until the author approves it.
 
