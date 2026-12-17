@@ -1,0 +1,179 @@
+{
+  "_rules": "T-885. Every name the Mac mini's Apache serves under daemons.codemusic.ca gets a row here, in the same change that adds or removes its vhost. The status page finds the vhosts itself and shows any name with no row as NOT YET DESCRIBED, and any row Apache no longer serves as NOT SERVED. kind: site (probed), planned (no DNS yet, not probed), retired (kept for the record, not probed). expect: a status code that means this site is working as intended even though it is not a 2xx. Nothing private goes here: this file is public, and so is the page.",
+  "sites": [
+    {
+      "host": "daemons.codemusic.ca",
+      "name": "The front door",
+      "kind": "site",
+      "what": "DAEMONS' public home: the hook, the daemon of the day, the LIBRARY, the story, how to play and every app explained.",
+      "ticket": "T-674"
+    },
+    {
+      "host": "eudaimonia.daemons.codemusic.ca",
+      "name": "EUDAIMONIA",
+      "kind": "site",
+      "what": "The house's site: the dashboard, PRAXIS's tickets, the spaces, CEREMONIES, SOCIAL and the d-Suite workspace. Sign in to use it.",
+      "ticket": "E-67"
+    },
+    {
+      "host": "dashboard.daemons.codemusic.ca",
+      "name": "THE DASHBOARD",
+      "kind": "site",
+      "what": "The dashboard's first address. It now opens the dashboard inside EUDAIMONIA.",
+      "ticket": "E-17"
+    },
+    {
+      "host": "projects.daemons.codemusic.ca",
+      "name": "Projects",
+      "kind": "site",
+      "what": "Where the tickets were kept in Redmine. Since PRAXIS took them over it opens EUDAIMONIA's dashboard.",
+      "ticket": "C-408"
+    },
+    {
+      "host": "aether.daemons.codemusic.ca",
+      "name": "THE AETHER",
+      "kind": "site",
+      "path": "/hoard/",
+      "what": "The household's cloud: THE HOARD's gallery of files, signed into with a name and a passkey.",
+      "ticket": "C-673"
+    },
+    {
+      "host": "ether.daemons.codemusic.ca",
+      "name": "ether.",
+      "kind": "site",
+      "what": "Another spelling of THE AETHER, which it sends you to.",
+      "ticket": "C-673"
+    },
+    {
+      "host": "downdrift.daemons.codemusic.ca",
+      "name": "THE DOWNDRIFT STUDIO",
+      "kind": "site",
+      "what": "Make a drift, give it music and save it to the hub. For signed-in members.",
+      "ticket": "C-507"
+    },
+    {
+      "host": "blog.daemons.codemusic.ca",
+      "name": "THE BLOG",
+      "kind": "site",
+      "what": "Entries in two voices, THE ARCHIVE of three earlier blogs, and SYNESTHESIA.",
+      "ticket": "T-691"
+    },
+    {
+      "host": "play.daemons.codemusic.ca",
+      "name": "THE EASTER EGG",
+      "kind": "site",
+      "expect": [
+        401
+      ],
+      "what": "The game played in the browser. Behind the house password, since it hands out the release builds.",
+      "ticket": "E-20"
+    },
+    {
+      "host": "engine.daemons.codemusic.ca",
+      "name": "THE ENGINE ROOM",
+      "kind": "site",
+      "expect": [
+        401
+      ],
+      "what": "The companion hub's admin. Behind the house password and a paired key.",
+      "ticket": "C-504"
+    },
+    {
+      "host": "n8n.daemons.codemusic.ca",
+      "name": "n8n",
+      "kind": "site",
+      "what": "The house's workflows: the editor behind its own sign-in, and the webhooks a daemon talks and listens through.",
+      "ticket": "C-408"
+    },
+    {
+      "host": "api.daemons.codemusic.ca",
+      "name": "The public exchange",
+      "kind": "site",
+      "expect": [
+        503
+      ],
+      "what": "Where the apps will meet off the home network. The name is reserved and answers \"not open yet\" until it is built.",
+      "ticket": "C-278"
+    },
+    {
+      "host": "status.daemons.codemusic.ca",
+      "name": "Status",
+      "kind": "site",
+      "what": "This page.",
+      "ticket": "T-885"
+    },
+    {
+      "host": "hoard.daemons.codemusic.ca",
+      "name": "hoard.",
+      "kind": "retired",
+      "what": "THE HOARD's first name. THE AETHER took its place before it went live.",
+      "ticket": "C-648"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "CodeMusic/DAEMONS",
+      "what": "The design bible, the books, the tools and the patches."
+    },
+    {
+      "repo": "CodeMusic/pokefirered-daemons",
+      "what": "The game, on the GBA."
+    },
+    {
+      "repo": "CodeMusic/daemons-site",
+      "what": "The front door, and this page."
+    },
+    {
+      "repo": "CodeMusic/daemons-eudaimonia",
+      "what": "EUDAIMONIA, FIELDS and D-MAIL's server, and the playground."
+    },
+    {
+      "repo": "CodeMusic/daemons-companion",
+      "what": "The goal companion: the phone app, the hub's server and the handhelds."
+    },
+    {
+      "repo": "CodeMusic/daemons-praxis",
+      "what": "PRAXIS's engine, which holds the tickets."
+    },
+    {
+      "repo": "CodeMusic/daemons-kit",
+      "what": "What every daemon app shares."
+    },
+    {
+      "repo": "CodeMusic/daemons-daebook",
+      "what": "DAEBOOK, the daemons' social app."
+    },
+    {
+      "repo": "CodeMusic/daemons-callow",
+      "what": "CALLOW SCHOOL's app."
+    },
+    {
+      "repo": "CodeMusic/daemons-comms",
+      "what": "COMMS, the daemons' messenger."
+    },
+    {
+      "repo": "CodeMusic/daemons-blog",
+      "what": "THE BLOG."
+    },
+    {
+      "repo": "CodeMusic/daemons-server",
+      "what": "DAEMONS Server: makes any computer a host of THE MESH and THE HOARD."
+    },
+    {
+      "repo": "CodeMusic/the-tiiny-daemons",
+      "what": "THE TIINY's iPhone app and its gateway."
+    },
+    {
+      "repo": "CodeMusic/daemons-embodied",
+      "what": "A daemon in a robot body."
+    },
+    {
+      "repo": "CodeMusic/daemons-DAEMICOM",
+      "what": "The DAEMICOM console and its handhelds."
+    },
+    {
+      "repo": "CodeMusic/daemons-hermes",
+      "what": "Hermes, the texting agent."
+    }
+  ]
+}

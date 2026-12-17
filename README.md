@@ -46,6 +46,20 @@ covers and the manual's screenshots. Edit the sources there, then run it again:
 
 The lit books' pages are written by hand in `public/js/books.js`.
 
+## The status page (T-885)
+
+**https://status.daemons.codemusic.ca** is `status/`: a small service that checks every public DAEMONS site once a
+minute (its answer, its certificate, the last 24 hours) and serves what it found, with the public repositories below.
+**A new subdomain gets its row in `status/sites.json` in the same change that adds its vhost**, and a removed one loses
+it; the service reads the Mac mini's vhosts over ssh every ten minutes and shows any name without a row as *not yet
+described*, and any row Apache no longer serves as *not served*. The file is re-read every minute, so a pull is enough.
+It runs on roverbyteseer as the login agent `ca.codemusic.daemons-status` on port 4787 (`status/deploy/install-agent.sh`);
+`status/deploy/mini-vhost.sh` writes its vhost on the Mac mini and gets its certificate (`ssh mini 'bash -s' < status/deploy/mini-vhost.sh`).
+
+```sh
+node status/server.mjs                   # http://localhost:4787 (STATUS_DISCOVER=off skips the ssh to the mini)
+```
+
 ## Where it runs
 
 On roverbyteseer, as the login agent `ca.codemusic.daemons-site` on port 4780 (`deploy/install-agent.sh`), behind the

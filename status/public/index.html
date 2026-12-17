@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAEMONS Status</title>
+<meta name="description" content="Whether every DAEMONS site is answering, checked once a minute.">
+<style>
+/* T-885. The front door's night palette; one column of rows, each one a link to the site it describes. */
+:root {
+  --night: #100c1f; --panel: #1a1436; --panel-2: #221a45; --line: #3a2f6b;
+  --ink: #ece6ff; --dim: #a89fcc; --faint: #6f6799;
+  --up: #3fdc8f; --lock: #f0c060; --hop: #8fa8ff; --down: #ff6b6b; --idle: #6f6799;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--sans); line-height: 1.5;
+  background-image: radial-gradient(1000px 500px at 0% -10%, rgba(206,70,70,.14), transparent 60%),
+                    radial-gradient(1000px 600px at 110% 0%, rgba(70,100,176,.18), transparent 60%);
+  background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+a { color: #c9b6ff; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.brand { font-family: var(--mono); font-weight: 800; letter-spacing: .22em; color: var(--ink); text-decoration: none; font-size: 14px; }
+.brand span { color: var(--faint); font-weight: 500; }
+.top a.back { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-decoration: none; }
+.hero { padding: 22px 22px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; margin-bottom: 32px; }
+.hero .big { width: 18px; height: 18px; border-radius: 50%; grid-row: span 2; }
+.hero h1 { margin: 0; font-size: clamp(1.3rem, 3.4vw, 1.8rem); line-height: 1.2; text-wrap: balance; }
+.hero p { margin: 0; color: var(--dim); font-size: 14px; }
+h2 { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim);
+  margin: 34px 0 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h2 small { letter-spacing: .06em; text-transform: none; color: var(--faint); }
+.list { display: grid; gap: 8px; }
+a.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 16px; border-radius: 12px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .15s, background .15s; }
+a.row:hover { background: var(--panel-2); border-color: #5a4b9e; }
+a.row:focus-visible { outline: 2px solid #c9b6ff; outline-offset: 2px; }
+div.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 16px; border-radius: 12px;
+  border: 1px dashed var(--line); color: var(--dim); }
+.name { font-weight: 650; min-width: 0; }
+.host { font-family: var(--mono); font-size: 12.5px; color: #c9b6ff; overflow-wrap: anywhere; }
+.what { grid-column: 1 / -1; color: var(--dim); font-size: 14px; max-width: 68ch; }
+.state { grid-column: 2; grid-row: 1 / span 2; justify-self: end; text-align: right; display: grid; gap: 4px; align-content: start; }
+.pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em;
+  padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.05); white-space: nowrap; justify-self: end; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.meta { font-family: var(--mono); font-size: 11px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(48, 1fr); gap: 2px; height: 10px; margin-top: 6px; }
+.strip i { border-radius: 2px; background: rgba(255,255,255,.07); }
+.strip i.ok { background: color-mix(in srgb, var(--up) 70%, transparent); }
+.strip i.bad { background: var(--down); }
+.note { grid-column: 1 / -1; font-size: 12.5px; color: var(--lock); }
+.c-up { background: var(--up); } .c-lock { background: var(--lock); } .c-hop { background: var(--hop); }
+.c-down { background: var(--down); } .c-idle { background: var(--idle); }
+.repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.repos a.row { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 12px 14px; }
+.repos .dot { margin-top: 7px; }
+.repos .what { grid-column: 2; font-size: 13px; }
+footer { margin-top: 48px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 560px) {
+  a.row, div.row { grid-template-columns: minmax(0, 1fr); }
+  .state { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+  .meta { white-space: normal; overflow-wrap: anywhere; }
+  .pill { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { a.row { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="https://daemons.codemusic.ca/">DAEMONS <span>STATUS</span></a>
+    <a class="back" href="https://daemons.codemusic.ca/">&larr; THE FRONT DOOR</a>
+  </div>
+
+  <section class="hero" aria-live="polite">
+    <span class="big c-idle" id="bigdot"></span>
+    <h1 id="headline">Checking every site&hellip;</h1>
+    <p id="sub">Every public DAEMONS site is checked once a minute from home.</p>
+  </section>
+
+  <h2>Sites <small id="checked"></small></h2>
+  <div class="list" id="sites"></div>
+
+  <div id="newwrap" hidden>
+    <h2>Not yet described <small>served, but no row in sites.json</small></h2>
+    <div class="list" id="new"></div>
+  </div>
+
+  <div id="laterwrap" hidden>
+    <h2>Coming and gone</h2>
+    <div class="list" id="later"></div>
+  </div>
+
+  <h2>The code <small>public on GitHub</small></h2>
+  <div class="repos" id="repos"></div>
+
+  <footer>
+    DAEMONS is said <b>DAY-mons</b>. A password prompt or a redirect counts as working: some sites are for the household
+    only, and some names send you on to another. The bar under each site is the last 24 hours in half-hour steps.
+    The list lives in <a href="https://github.com/CodeMusic/daemons-site/blob/main/status/sites.json">sites.json</a>;
+    any name the house's web server answers that is not in it shows up here as not yet described.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var LABEL = {
+    up: ["Working", "c-up"], locked: ["Working · password", "c-lock"], redirect: ["Working · redirects", "c-hop"],
+    reserved: ["Reserved", "c-idle"], down: ["Down", "c-down"], nodns: ["No DNS yet", "c-down"]
+  };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function ago(t) {
+    if (!t) return "";
+    var s = Math.round((Date.now() - t) / 1000);
+    return s < 60 ? s + "s ago" : Math.round(s / 60) + " min ago";
+  }
+  function hostOf(u) { try { return new URL(u).host; } catch (e) { return u; } }
+
+  function siteRow(s) {
+    var r = s.result || {}, st = r.state ? LABEL[r.state] : ["Checking", "c-idle"];
+    var detail = "";
+    if (r.state === "down") detail = r.error ? r.error : "HTTP " + r.code;
+    else if (r.state === "redirect" && r.location) detail = "to " + hostOf(r.location);
+    else if (r.state === "reserved") detail = "not open yet";
+    var meta = [];
+    if (r.ms != null && r.state !== "nodns") meta.push(r.ms + " ms");
+    if (s.uptime != null) meta.push((Math.floor(s.uptime * 1000) / 10) + "% 24h");
+    var cert = "";
+    if (s.cert && s.cert.expires) {
+      var days = Math.floor((new Date(s.cert.expires) - Date.now()) / 86400000);
+      if (!s.cert.ok) cert = "Its certificate does not cover this name.";
+      else if (days < 14) cert = "Its certificate expires in " + days + " day" + (days === 1 ? "" : "s") + ".";
+    }
+    var notes = [];
+    if (cert) notes.push(cert);
+    if (s.served === false) notes.push("The house's web server no longer answers this name: take its row out of sites.json, or put the vhost back.");
+    var strip = '<div class="strip" aria-hidden="true">' + s.buckets.map(function (b) {
+      return "<i" + (b === 1 ? ' class="ok"' : b === 0 ? ' class="bad"' : "") + "></i>";
+    }).join("") + "</div>";
+    return '<a class="row" href="https://' + esc(s.host) + esc(s.path) + '" target="_blank" rel="noopener">' +
+      '<span class="name">' + esc(s.name) + '</span>' +
+      '<span class="state"><span class="pill"><span class="dot ' + st[1] + '"></span>' + esc(st[0]) + '</span>' +
+      (detail ? '<span class="meta">' + esc(detail) + '</span>' : "") +
+      (meta.length ? '<span class="meta">' + esc(meta.join(" · ")) + '</span>' : "") + '</span>' +
+      '<span class="host">' + esc(s.host) + '</span>' +
+      '<span class="what">' + esc(s.what) + '</span>' +
+      notes.map(function (n) { return '<span class="note">' + esc(n) + '</span>'; }).join("") +
+      strip + "</a>";
+  }
+
+  function render(d) {
+    var live = d.sites.filter(function (s) { return s.kind === "site"; });
+    var later = d.sites.filter(function (s) { return s.kind !== "site"; });
+    document.getElementById("sites").innerHTML = live.map(siteRow).join("");
+
+    var bad = live.filter(function (s) { return s.result && (s.result.state === "down" || s.result.state === "nodns"); });
+    var checking = live.some(function (s) { return !s.result; });
+    var big = document.getElementById("bigdot"), h = document.getElementById("headline"), sub = document.getElementById("sub");
+    if (checking && !d.checkedAt) { big.className = "big c-idle"; h.textContent = "Checking every site…"; }
+    else if (!bad.length) { big.className = "big c-up"; h.textContent = "Every site is working"; sub.textContent = live.length + " sites checked once a minute from home."; }
+    else {
+      big.className = "big c-down";
+      h.textContent = bad.length === 1 ? bad[0].name + " is not answering" : bad.length + " sites are not answering";
+      sub.textContent = bad.map(function (s) { return s.host; }).join(", ");
+    }
+    document.getElementById("checked").textContent = d.checkedAt ? "checked " + ago(d.checkedAt) : "";
+
+    var nw = document.getElementById("newwrap");
+    nw.hidden = !d.undescribed.length;
+    document.getElementById("new").innerHTML = d.undescribed.map(function (n) {
+      return '<a class="row" href="https://' + esc(n) + '/" target="_blank" rel="noopener"><span class="name">' + esc(n) +
+        '</span><span class="state"><span class="pill"><span class="dot c-lock"></span>New</span></span>' +
+        '<span class="what">The house\'s web server answers this name, but it has no row in sites.json yet.</span></a>';
+    }).join("");
+
+    var lw = document.getElementById("laterwrap");
+    lw.hidden = !later.length;
+    document.getElementById("later").innerHTML = later.map(function (s) {
+      var label = s.kind === "planned" ? "Planned" : "Retired";
+      return '<div class="row"><span class="name">' + esc(s.name) + '</span><span class="state"><span class="pill"><span class="dot c-idle"></span>' +
+        label + '</span></span><span class="host">' + esc(s.host) + '</span><span class="what">' + esc(s.what) + "</span></div>";
+    }).join("");
+
+    document.getElementById("repos").innerHTML = d.repos.map(function (r) {
+      var ok = r.result && r.result.code === 200, c = !r.result ? "c-idle" : ok ? "c-up" : "c-down";
+      return '<a class="row" href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener"><span class="dot ' + c +
+        '" title="' + (ok ? "public" : r.result ? "not answering" : "checking") + '"></span><span class="name">' +
+        esc(r.repo.split("/")[1]) + '</span><span class="what">' + esc(r.what) + "</span></a>";
+    }).join("");
+  }
+
+  var last = null;
+  function load() {
+    fetch("/status.json", { cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(function (d) { last = d; render(d); })
+      .catch(function () {
+        document.getElementById("headline").textContent = "The status service is not answering";
+        document.getElementById("bigdot").className = "big c-down";
+      });
+  }
+  load();
+  setInterval(load, 30000);
+  setInterval(function () { if (last) document.getElementById("checked").textContent = last.checkedAt ? "checked " + ago(last.checkedAt) : ""; }, 5000);
+})();
+</script>
+</body>
+</html>
