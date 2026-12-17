@@ -75,7 +75,7 @@
   foot.innerHTML = '<div class="wrap"><div class="cols">' +
     '<div><h4>The game</h4><ul><li><a href="/play/">How to play it</a></li><li><a href="https://github.com/CodeMusic/DAEMONS">DAEMONS on GitHub</a></li>' +
     '<li><a href="https://github.com/CodeMusic/DAEMONS/releases/latest">The latest patches</a></li><li><a href="https://github.com/CodeMusic/DAEMONS/wiki">The wiki</a></li></ul></div>' +
-    '<div><h4>Here</h4><ul><li><a href="/today/">Daemon of the day</a></li><li><a href="/library/">The LIBRARY</a></li><li><a href="/story/">What happened to Crystal</a></li><li><a href="/apps/">Every app</a></li><li><a href="/perspective/">Perspective thinking</a></li><li><a href="/play/#elsewhere">Where it came from</a></li></ul></div>' +
+    '<div><h4>Here</h4><ul><li><a href="/today/">Daemon of the day</a></li><li><a href="/library/">The LIBRARY</a></li><li><a href="/story/">What happened to Crystal</a></li><li><a href="/apps/">Every app</a></li><li><a href="/perspective/">The Triad</a></li><li><a href="/play/#elsewhere">Where it came from</a></li></ul></div>' +
     '<div><h4>Elsewhere</h4><ul><li><a href="https://blog.daemons.codemusic.ca/">THE BLOG</a></li><li><a href="https://dashboard.daemons.codemusic.ca/">THE DASHBOARD</a></li><li><a href="https://eudaimonia.daemons.codemusic.ca/privacy">Privacy</a></li><li><a href="https://status.daemons.codemusic.ca/">Site status</a></li><li><a href="https://seeingsharp.ca">Seeing Sharp</a></li><li><a href="https://neuralcrossroads.wordpress.com">Neural Crossroads</a></li>' +
     '<li><a href="https://github.com/CodeMusic/DAEMONS/tree/main/docs/archive/psychologycode">PsychologyCode (archived)</a></li><li><a href="https://codemusic.ca">CodeMusic</a></li></ul></div>' +
     "</div>" +
