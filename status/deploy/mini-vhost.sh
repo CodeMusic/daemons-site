@@ -54,7 +54,7 @@ reload() {
   else echo "apache's config did not pass its test; not reloaded"; sudo /usr/sbin/apachectl -t; exit 1; fi
 }
 
-if sudo /usr/bin/ls "/etc/letsencrypt/live/$NAME/fullchain.pem" >/dev/null 2>&1; then
+if sudo "$CERTBOT" certificates --cert-name "$NAME" 2>/dev/null | grep -q "Certificate Name: $NAME"; then
   write with443; reload; echo "$NAME: port 80 and 443"; exit 0
 fi
 write only80; reload
