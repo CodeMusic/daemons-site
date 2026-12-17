@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective thinking -- DAEMONS</title>
+<meta name="description" content="The picture under DAEMONS: one whole, two parts, a veil that only looks like separation, and talk in both directions. What it is, where it shows up, and how to use it.">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .intro { padding: 56px 20px 10px; }
+  .figwrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 30px; padding: 26px; }
+  @media (max-width: 860px) { .figwrap { grid-template-columns: minmax(0, 1fr); } }
+  .fig { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; }
+  .fig .veil { stroke: var(--dim); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; transition: opacity .5s; }
+  .fig .arc { fill: none; stroke: #c9b6ff; stroke-width: 2; transition: opacity .5s, stroke .5s; }
+  .fig circle.node { cursor: pointer; transition: opacity .5s, r .3s; }
+  .fig circle.node:focus { outline: none; }
+  .fig circle.node:focus-visible { stroke: #fff; stroke-width: 3; }
+  .fig .ring { fill: none; stroke: var(--gold); stroke-width: 2.5; opacity: 0; transition: opacity .4s; }
+  .fig text { font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; fill: var(--ink); text-anchor: middle; transition: opacity .4s; }
+  .fig text.sub { font-size: 10.5px; fill: var(--dim); letter-spacing: .1em; }
+  .fig[data-from="W"] .veil { opacity: .18; }
+  .fig[data-from="L"] .arc[data-from="R"], .fig[data-from="R"] .arc[data-from="L"] { stroke: var(--gold); }
+  .views { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .views button { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+    background: rgba(255,255,255,.04); color: var(--ink); border: 1px solid var(--line); }
+  .views button[aria-pressed="true"] { border-color: var(--gold); background: rgba(240,192,96,.12); }
+  .views button:focus-visible { outline: 2px solid #c9b6ff; outline-offset: 2px; }
+  .reading { color: var(--dim); font-size: 16px; min-height: 9em; }
+  .reading b { color: var(--ink); }
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 24px; }
+  .key { padding: 18px 20px; }
+  .key h3, .place h3, .q h3 { font-family: var(--mono); font-size: 14px; letter-spacing: .12em; margin: 0 0 6px; }
+  .key p, .place p, .q p { color: var(--dim); margin: 0; font-size: 15px; }
+  .places { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
+  .place { padding: 20px 22px; }
+  .place .row { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 10px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+  .place .row b { color: var(--gold); font-weight: 600; }
+  .nest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 24px; }
+  @media (max-width: 860px) { .nest { grid-template-columns: minmax(0, 1fr); } }
+  .nest svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+  .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
+  .q { padding: 20px 22px; }
+  .q .n { font-family: var(--mono); color: var(--gold); font-size: 12px; letter-spacing: .2em; }
+  .worked { margin-top: 28px; display: grid; gap: 12px; }
+  .worked details { padding: 16px 20px; }
+  .worked summary { cursor: pointer; font-family: var(--mono); letter-spacing: .1em; font-size: 14px; }
+  .worked details p { color: var(--dim); margin: 10px 0 0; font-size: 15px; }
+  .worked details p b { color: var(--ink); }
+  .plain { max-width: 70ch; color: var(--dim); font-size: 16px; }
+  .plain b { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .fig * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap intro">
+    <p class="kicker">Perspective thinking</p>
+    <h2>One whole, two parts</h2>
+    <p class="lede">Under the game, under its type chart, and under everything else in this house there is one small picture: a whole at the top, two parts below it, a dotted line between every pair, and an arrow going each way along every line. It is simple to draw. It is hard to draw <i>right</i>, because it looks different depending on which circle you stand in.</p>
+
+    <div class="card figwrap">
+      <svg class="fig" id="fig" data-from="" viewBox="0 0 400 350" role="img" aria-labelledby="figt figd">
+        <title id="figt">The figure: one whole, two parts</title>
+        <desc id="figd">Three circles in a triangle: the whole above, two parts below. Dotted lines join every pair. Along each line an arched arrow runs each way.</desc>
+        <defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9b6ff"/></marker></defs>
+        <line class="veil" x1="178.7" y1="115.4" x2="105.3" y2="244.6"/>
+        <line class="veil" x1="221.3" y1="115.4" x2="294.7" y2="244.6"/>
+        <line class="veil" x1="127.0" y1="282.0" x2="273.0" y2="282.0"/>
+        <path class="arc" data-from="W" d="M160.6,97.5 Q112.4,163.2 80.6,238.1" marker-end="url(#tip)"/>
+        <path class="arc" data-from="L" d="M123.4,262.5 Q171.6,196.8 203.4,121.9" marker-end="url(#tip)"/>
+        <path class="arc" data-from="W" d="M196.6,121.9 Q228.4,196.8 276.6,262.5" marker-end="url(#tip)"/>
+        <path class="arc" data-from="R" d="M319.4,238.1 Q287.6,163.2 239.4,97.5" marker-end="url(#tip)"/>
+        <path class="arc" data-from="L" d="M120.5,306.6 Q200.0,316.0 279.5,306.6" marker-end="url(#tip)"/>
+        <path class="arc" data-from="R" d="M279.5,257.4 Q200.0,248.0 120.5,257.4" marker-end="url(#tip)"/>
+        <circle class="ring" id="ring-W" cx="200" cy="78" r="46"/>
+        <circle class="ring" id="ring-L" cx="84" cy="282" r="46"/>
+        <circle class="ring" id="ring-R" cx="316" cy="282" r="46"/>
+        <circle class="node" data-v="W" tabindex="0" role="button" aria-label="Look from the whole" cx="200" cy="78" r="38" fill="#9a5fd0"/>
+        <circle class="node" data-v="L" tabindex="0" role="button" aria-label="Look from the left part" cx="84" cy="282" r="38" fill="#ce4646"/>
+        <circle class="node" data-v="R" tabindex="0" role="button" aria-label="Look from the right part" cx="316" cy="282" r="38" fill="#4664b0"/>
+        <text id="lab-W" x="200" y="22">THE WHOLE</text>
+        <text id="lab-L" x="84" y="340">A PART</text>
+        <text id="lab-R" x="316" y="340">A PART</text>
+      </svg>
+      <div>
+        <div class="views" role="group" aria-label="Where to look from">
+          <button type="button" data-v="" aria-pressed="true">FROM OUTSIDE</button>
+          <button type="button" data-v="W" aria-pressed="false">FROM THE WHOLE</button>
+          <button type="button" data-v="L" aria-pressed="false">FROM ONE PART</button>
+          <button type="button" data-v="R" aria-pressed="false">FROM THE OTHER</button>
+        </div>
+        <p class="reading" id="reading" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="keys">
+      <div class="card key"><h3>THE WHOLE</h3><p>The circle at the top. Not the biggest part: the thing both parts belong to.</p></div>
+      <div class="card key"><h3>THE PARTS</h3><p>The two circles below. Each is also a perspective, a place to look from, with something it cannot see.</p></div>
+      <div class="card key"><h3>THE VEIL</h3><p>The dotted lines. From inside a part, the separation looks real. The dots say it is not a wall.</p></div>
+      <div class="card key"><h3>THE ARROWS</h3><p>Two along every line, one each way. Nothing in the figure only sends, and nothing only receives.</p></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Where it shows up</p>
+      <h2>Once you have seen it</h2>
+      <p class="lede">The picture was not taken from any of these. They are places it can be laid over. Each is a shape to think with, not a proof that the things work the same way.</p>
+      <div class="places">
+        <div class="card place"><h3>WATER</h3><p>The molecule most of life happens in: one oxygen, two hydrogens, held together by electrons that neither side owns.</p>
+          <div class="row"><b>whole</b><span>one molecule</span><b>parts</b><span>two hydrogen atoms</span><b>arrows</b><span>shared bonds</span></div></div>
+        <div class="card place"><h3>A MIND</h3><p>One experience, made of two hemispheres that each see some things better, joined by fibres that carry signal across in both directions.</p>
+          <div class="row"><b>whole</b><span>one experience</span><b>parts</b><span>two hemispheres</span><b>arrows</b><span>the bridge between them</span></div></div>
+        <div class="card place"><h3>CONTENT AND CONTEXT</h3><p>The model this project is built on. From either side, the other is the content and itself holds the context. Intelligence is the loop the two make together.</p>
+          <div class="row"><b>whole</b><span>the loop</span><b>parts</b><span>content, context</span><b>arrows</b><span>each reshapes the other</span></div></div>
+        <div class="card place"><h3>THE GAME</h3><p>Two editions, CONTENT and CONTEXT. One world, one type chart, and each cartridge holds what the other lacks. Neither can send the other a transcript.</p>
+          <div class="row"><b>whole</b><span>one world</span><b>parts</b><span>two editions</span><b>arrows</b><span>trading between them</span></div></div>
+        <div class="card place"><h3>A TEAM</h3><p>Field Resonance, the way this project is run: small Fields inside a larger whole, with a ceremony where two Fields look at the work together instead of handing it over.</p>
+          <div class="row"><b>whole</b><span>the team of teams</span><b>parts</b><span>two Fields</span><b>arrows</b><span>the Parallax</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: rgba(24,18,48,.55)">
+    <div class="wrap">
+      <p class="kicker">It joins to itself</p>
+      <h2>Every part is also a whole</h2>
+      <div class="nest">
+        <div>
+          <p class="plain">Look closely at either part and it has two parts of its own, with a veil between them. Step back from the whole and it is one part of something larger, with a neighbour beside it. So the figure connects to copies of itself, and keeps going in both directions.</p>
+          <p class="plain">That repeating shape is where the larger ideas come from. <b>The Resonance Fractal</b> is the same loop at every size, from a molecule to a culture. <b>The Awareness-First Model</b> is what the picture says taken all the way down: awareness comes first, and consciousness is awareness looking at itself from two sides. <b>Field Resonance</b> is the picture applied to people working together.</p>
+          <div class="btns">
+            <a class="btn" href="https://seeingsharpca.wordpress.com/2025/11/27/the-resonance-fractal-how-one-simple-loop-built-the-universe/">THE RESONANCE FRACTAL</a>
+            <a class="btn" href="https://seeingsharpca.wordpress.com/2025/08/07/the-awareness-first-model/">THE AWARENESS-FIRST MODEL</a>
+            <a class="btn" href="https://seeingsharpca.wordpress.com/2024/10/05/introducing-the-contextual-feedback-model-bridging-human-and-ai-cognition/">CONTENT AND CONTEXT</a>
+          </div>
+        </div>
+        <svg id="nest" viewBox="0 0 400 350" role="img" aria-label="The figure made of smaller copies of itself: each of the three circles is itself a whole with two parts"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">How to use it</p>
+      <h2>Three questions, asked of anything</h2>
+      <div class="qs">
+        <div class="card q"><span class="n">ONE</span><h3>WHAT IS THE WHOLE?</h3><p>Not the biggest part, and not the part you are in. The thing both parts belong to, and both serve.</p></div>
+        <div class="card q"><span class="n">TWO</span><h3>WHAT DOES EACH PART SEE?</h3><p>Stand in each in turn. Notice what the other looks like from there, and what this side cannot see about itself.</p></div>
+        <div class="card q"><span class="n">THREE</span><h3>WHERE ARE THE ARROWS?</h3><p>Follow every line both ways. A line that carries only one way, or nothing, is usually where the trouble is.</p></div>
+      </div>
+      <p class="plain" style="margin-top:22px">And two warnings that come from the drawing itself. <b>Do not take the veil for a wall:</b> most quarrels between two parts are two people arguing about the same content from inside different contexts. <b>Do not let one part draw the whole:</b> a whole described from inside one side is only that side, made bigger. Whatever holds the two has to favour neither.</p>
+
+      <div class="worked">
+        <details class="card"><summary>TWO PEOPLE WHO DISAGREE</summary>
+          <p><b>Whole:</b> the thing they both want, which is usually not what either is arguing for. <b>Parts:</b> each person, each sure the other is missing the obvious. <b>Arrows:</b> are both being heard, or is one talking and the other waiting to talk? Try saying the other side's case back until they agree it is theirs. The veil gets thinner the moment one of them can stand on the other side of it.</p></details>
+        <details class="card"><summary>TWO TEAMS THAT HAND WORK ACROSS</summary>
+          <p><b>Whole:</b> what the customer actually gets. <b>Parts:</b> the team that builds and the team that runs it, each treating the other as a queue. <b>Arrows:</b> work goes one way and complaints come back. Put the two in one room before the work is finished, not after, and give the room to someone who belongs to neither.</p></details>
+        <details class="card"><summary>A DECISION INSIDE ONE PERSON</summary>
+          <p><b>Whole:</b> the person who will live with the choice. <b>Parts:</b> the side that reasons and the side that feels, each calling the other unreliable. <b>Arrows:</b> ask what the feeling knows that the reasons left out, and what the reasons know that the feeling would rather not. Neither one gets to decide alone, and neither is wrong to speak.</p></details>
+        <details class="card"><summary>A COMPANY AND ITS CUSTOMERS</summary>
+          <p><b>Whole:</b> the work, and whether it does any good. <b>Parts:</b> the people who make it and the people who use it. <b>Arrows:</b> a company that only sends has a market, not customers. One that only listens has no product. The examples here are invented, and the shape is the point.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: rgba(24,18,48,.55)">
+    <div class="wrap">
+      <p class="kicker">What it does not claim</p>
+      <h2>A shape to think with</h2>
+      <p class="plain">Water, a brain and a team are not the same kind of thing because they can be drawn the same way. Where the picture lays over a science, it borrows the shape and nothing more. The ideas behind it have been written in public since 2011; the full working notes are kept private for now, while they are still being drafted. Every word on this page is a draft too.</p>
+      <div class="btns"><a class="btn" href="/play/#elsewhere">WHERE THE IDEAS CAME FROM</a><a class="btn" href="/library/">THE LIBRARY</a></div>
+    </div>
+  </section>
+</main>
+<script src="/js/common.js"></script>
+<script>
+(function () {
+  var fig = document.getElementById("fig"), reading = document.getElementById("reading");
+  var READ = {
+    "": ["THE WHOLE", "A PART", "A PART",
+      "This is the figure drawn from outside all three circles, which is the one place nobody actually stands. Pick a circle to look from, or tap one."],
+    W: ["YOU ARE HERE", "ONE SIDE", "THE OTHER SIDE",
+      "<b>From the whole,</b> the two parts are not two things. They are one thing seen from two sides, and the dotted line between them is just where one view hands over to the other. The veil nearly disappears."],
+    L: ["ABOVE, SOMEWHERE", "CONTEXT", "CONTENT",
+      "<b>From this part,</b> you are the frame. You hold the context, and everything else arrives as content: the other part looks like something out there, and the whole looks like something above you. The veil looks solid."],
+    R: ["ABOVE, SOMEWHERE", "CONTENT", "CONTEXT",
+      "<b>From the other part,</b> it is the same, the other way round. What was context a moment ago is now content. Nothing in the picture moved. Only where you stand did."]
+  };
+  var buttons = document.querySelectorAll(".views button");
+  function look(v) {
+    fig.setAttribute("data-from", v);
+    var r = READ[v];
+    document.getElementById("lab-W").textContent = r[0];
+    document.getElementById("lab-L").textContent = r[1];
+    document.getElementById("lab-R").textContent = r[2];
+    ["W", "L", "R"].forEach(function (k) { document.getElementById("ring-" + k).style.opacity = v === k ? 1 : 0; });
+    reading.innerHTML = r[3];
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { look(b.getAttribute("data-v")); }); });
+  fig.querySelectorAll(".node").forEach(function (c) {
+    function go() { var v = c.getAttribute("data-v"); look(fig.getAttribute("data-from") === v ? "" : v); }
+    c.addEventListener("click", go);
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  look("");
+
+  // the figure built from smaller copies of itself
+  var NS = "http://www.w3.org/2000/svg", nest = document.getElementById("nest");
+  var src = fig.querySelectorAll(".veil, .arc");
+  var defs = document.createElementNS(NS, "defs");
+  defs.innerHTML = '<marker id="tip2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9b6ff"/></marker>';
+  nest.appendChild(defs);
+  function copy(g, depth) {
+    src.forEach(function (el) {
+      var e = el.cloneNode(false);
+      if (e.tagName === "path") e.setAttribute("marker-end", "url(#tip2)");
+      e.setAttribute("style", el.classList.contains("veil")
+        ? "stroke:#a89fcc;stroke-width:" + (2.5 / depth) + ";stroke-dasharray:2 7;stroke-linecap:round;fill:none"
+        : "fill:none;stroke:#c9b6ff;stroke-width:" + (2 / depth) + ";opacity:" + (depth > 1 ? .75 : 1));
+      g.appendChild(e);
+    });
+  }
+  var big = document.createElementNS(NS, "g"); big.setAttribute("opacity", ".35"); copy(big, 1); nest.appendChild(big);
+  [[200, 78, "#9a5fd0"], [84, 282, "#ce4646"], [316, 282, "#4664b0"]].forEach(function (p) {
+    var s = 0.4, g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", "translate(" + (p[0] - 200 * s) + "," + (p[1] - 190 * s) + ") scale(" + s + ")");
+    copy(g, 1.6);
+    [[200, 78], [84, 282], [316, 282]].forEach(function (q) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", q[0]); c.setAttribute("cy", q[1]); c.setAttribute("r", 38); c.setAttribute("fill", p[2]);
+      g.appendChild(c);
+    });
+    nest.appendChild(g);
+  });
+})();
+</script>
+</body>
+</html>
