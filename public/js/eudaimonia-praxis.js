@@ -80,6 +80,16 @@
   function tag(x, y, t) { return '<g><rect x="' + (x - t.length * 5.4 - 8) + '" y="' + (y - 16) + '" width="' + (t.length * 10.8 + 16) + '" height="23" rx="5" fill="#fff6c8" stroke="#17121f" stroke-width="2"/><text x="' + x + '" y="' + (y + 1) + '" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="16" fill="#17121f">' + t + "</text></g>"; }
   function fence(y, c) { var s = ""; for (var x = 20; x < 800; x += 76) s += '<path d="M' + x + " " + y + "v-88l9 -10l9 10v88z" + '" fill="' + c + '" stroke="#17121f" stroke-width="2"/>'; return '<path d="M0 ' + (y - 66) + "H800M0 " + (y - 30) + 'H800" stroke="' + c + '" stroke-width="11"/>' + s; }
 
+  function between(c) { // a fence running away from us, with one of them on each side
+    var n = [0, 0.07, 0.17, 0.32, 0.55, 0.95].map(function (k) { return { x: 392 + 22 * k, y: 228 + 214 * k, h: 12 + 128 * k, w: 3 + 17 * k }; }), s = "";
+    n.forEach(function (a, i) {
+      var b = n[i + 1];
+      if (b) [0.78, 0.38].forEach(function (r) { s += '<path d="M' + a.x + " " + (a.y - a.h * r) + "L" + b.x + " " + (b.y - b.h * r) + "v" + b.w * 0.8 + "L" + a.x + " " + (a.y - a.h * r + a.w * 0.8) + 'Z" fill="#7d5434"/>'; });
+      s += '<path d="M' + (a.x - a.w / 2) + " " + a.y + "v" + -a.h + "l" + a.w / 2 + " " + -a.w * 0.6 + "l" + a.w / 2 + " " + a.w * 0.6 + "v" + a.h + 'z" fill="' + c + '" stroke="#17121f" stroke-width="2"/>';
+    });
+    return s;
+  }
+
   var FARM = {
     seed: function () { return sky("#0b0a1c", "#231b45", "#241a30", "#0f0a18") + stars(46) + hills("#15102a", 214) + furrows("#0c0814") + hand(GREEN) + seed(352, 296, true); },
     plant: function () { return sky("#33285e", "#d98a6a", "#4a2f35", "#24161f") + disc(610, 214, 30, "#ffd9a0") + hills("#3b2650", 208) + furrows("#2a1822") + '<path d="M330 372q60 -34 120 0z" fill="#5d3b3c"/>' + sprout(390, 356, 1.25, "#8be07e", 0) + who(300, 392, 170, { arm: "out", ears: 1, tail: 1 }) + who(560, 372, 150, { arm: "tool", flip: 1 }); },
@@ -91,7 +101,7 @@
       return sky("#2c2350", "#6a4668", "#3a2838", "#1a1220") + '<path d="M400 0V60" stroke="#17121f" stroke-width="5"/>' + disc(400, 72, 17, "#ffe9ae") + who(172, 330, 235, { arm: "out", rim: "#ffe9ae" }) + who(632, 330, 235, { arm: "out", flip: 1, ears: 1, rim: "#ffe9ae" }) + '<path d="M190 236H612L668 420H134Z" fill="#f2e3bd" stroke="#17121f" stroke-width="4"/>' + s;
     },
     time: function () { return sky("#8fd0e8", "#eaf6d8", "#4c7f3f", "#274a28") + hills("#7bb084", 206) + furrows("#223f22") + crop("#8be07e", 1) + who(400, 330, 205, { arm: "up", rim: "#fff" }) + [70, 205, 595, 730].map(function (x, i) { return who(x, 438, 168, { arm: "tool", flip: i > 1, ears: i % 2, wire: i === 2, rim: "#fff" }); }).join(""); },
-    fence: function () { return sky("#5a4a8c", "#f0a878", "#5a7a3e", "#2c4426") + disc(400, 206, 44, "#ffe2ab") + hills("#6a4a70", 210) + furrows("#2a4022") + who(252, 418, 232, { arm: "out", rim: "#ffe2ab" }) + who(548, 418, 232, { arm: "out", flip: 1, wire: 1, rim: "#ffe2ab" }) + fence(424, "#a07048") + say(66, 26, ["It will not take", "on this side."], 246) + say(430, 26, ["I'm a daemon. Let me", "try it from here."], 546); },
+    fence: function () { return sky("#5a4a8c", "#f0a878", "#5a7a3e", "#2c4426") + disc(400, 206, 44, "#ffe2ab") + hills("#6a4a70", 210) + furrows("#2a4022") + who(252, 418, 232, { arm: "out", rim: "#ffe2ab" }) + who(548, 418, 232, { arm: "out", flip: 1, wire: 1, rim: "#ffe2ab" }) + between("#a07048") + say(66, 26, ["It will not take", "on this side."], 246) + say(430, 26, ["I'm a daemon. Let me", "try it from here."], 546); },
     fail: function () {
       var rain = ""; for (var i = 0; i < 60; i++) { var x = Math.round(chance(i) * 800), y = Math.round(chance(i + 70) * 195); rain += '<path d="M' + x + " " + y + 'l-7 24" stroke="#b9c8ef" stroke-width="2" opacity=".45"/>'; }
       var wilt = ""; [90, 200, 310, 420, 530, 640, 740].forEach(function (x) { wilt += '<path d="M' + x + " 262q2 -26 -14 -24" + '" stroke="#8a7550" stroke-width="5" fill="none" stroke-linecap="round"/>'; });
@@ -243,8 +253,15 @@
     views.forEach(function (v, i) { v.el.dataset.i = i; near.observe(v.el); seen.observe(v.el); });
   } else views.forEach(function (v) { v.near = true; arrive(v); });
 
-  var sound = document.getElementById("sound");
-  sound.addEventListener("click", function () { soundOn = !soundOn && wake(); sound.textContent = "Sound: " + (soundOn ? "on" : "off"); sound.setAttribute("aria-pressed", String(!!soundOn)); if (soundOn) pluck(60, 0, 1.4); });
+  // the same switch twice: over the book, and beside the piano
+  var sounds = [document.getElementById("sound"), document.getElementById("sound2")];
+  sounds.forEach(function (b) {
+    b.addEventListener("click", function () {
+      soundOn = !soundOn && wake();
+      sounds.forEach(function (x) { x.textContent = "Sound: " + (soundOn ? "on" : "off"); x.setAttribute("aria-pressed", String(!!soundOn)); });
+      if (soundOn) pluck(60, 0, 1.4);
+    });
+  });
 
   // ---- THE MANIFOLD ---------------------------------------------------------------------------------------------------
   var keys = document.getElementById("keys"), detail = document.getElementById("detail"), K = {};
@@ -258,7 +275,7 @@
       Object.keys(K).forEach(function (k) { K[k].setAttribute("aria-pressed", String(K[k] === b)); });
       detail.hidden = false; detail.style.setProperty("--c", solid(p.pc)); detail.innerHTML = "<h2>" + p.name + "</h2>" + p.d.map(function (x) { return "<p>" + x + "</p>"; }).join("");
       detail.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
-      if (wake()) pluck(60 + p.pc, 0, 1.6);
+      if (soundOn && wake()) pluck(60 + p.pc, 0, 1.6);
     });
     keys.appendChild(b); K[p.pc] = b;
   });
