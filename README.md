@@ -11,6 +11,7 @@ about minds. The game, its design bible and its tools live at [CodeMusic/DAEMONS
 | `/today/` | **DAEMON OF THE DAY**: one daemon, the same for every visitor all day (seeded by the date in Toronto), then **the day's cards** -- a deck and a way to draw, both picked by the day |
 | `/library/` | **The LIBRARY**: a shelf of dark books and five lit ones, which grow out of the shelf, open, turn their pages and close again |
 | `/story/` | **What happened to Crystal**: a comic, told in pictures and not in full |
+| `/eudaimonia-praxis/` | **EUDAIMONIA PRAXIS**: a comic of one idea, from planting to harvest. Every panel can be turned over at the soil, and each leaves a note; the twelve are THE MANIFOLD, a piano whose keys explain the company |
 | `/play/` | How to play (patch a cartridge you own) and where the ideas came from |
 | `/apps/` | **Every app, explained**: one section for each cell of THE HIVE (DAEBOOK, CALLOW SCHOOL, COMMS, the WORKSPACE, PRAXIS, EUDAIMONIA, the COMPANION, THE TIINY, EMBODIED, the game); the phone apps' cells land on their section |
 
