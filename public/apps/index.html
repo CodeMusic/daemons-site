@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every app -- DAEMONS</title>
-<meta name="description" content="THE d-SUITE: the game, and the apps the daemons live and work in. DAEBOOK, CALLOW SCHOOL, COMMS, the COMPANION, THE TIINY, EMBODIED, the WORKSPACE and PRAXIS, each explained.">
+<meta name="description" content="THE d-SUITE: the game, and the apps the daemons live and work in. DAEBOOK, CALLOW SCHOOL, COMMS, the COMPANION, THE TIINY, EMBODIED, the WORKSPACE and PRAXIS, each explained, and DAEVO, coming to the TV.">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/css/site.css">
 <style>
@@ -24,6 +24,13 @@
   .app li { margin: 3px 0; }
   .app li b { color: var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: .06em; }
   .app .btns { margin-top: 6px; }
+  .soon-head { margin: 44px 0 0; font-family: var(--mono); letter-spacing: .18em; font-size: 15px; color: var(--gold); }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 12px; }
+  .shots figure { margin: 0; }
+  .shots .wide { grid-column: 1 / -1; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .12); }
+  .shots figcaption { font-size: 13px; color: var(--dim); margin-top: 6px; }
+  @media (max-width: 600px) { .shots { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .app { grid-template-columns: 1fr; } .app .face { margin: 0 auto; } }
 </style>
 </head>
@@ -162,6 +169,38 @@
           <p class="where">A HANDHELD &middot; AN EMULATOR</p>
           <p>Where it began: nearly four hundred daemons, two editions, and a type chart that argues about minds.</p>
           <div class="btns"><a class="btn hot" href="/play/">Play it</a><a class="btn" href="/library/">The LIBRARY</a></div>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="soon-head" id="coming-soon">COMING SOON</h2>
+    <div class="apps">
+      <article class="card app" id="daevo">
+        <div class="face"><img class="px" src="/img/daemons/broadcast.png" alt=""></div>
+        <div>
+          <h3>DAEVO</h3>
+          <p class="where">APPLE TV &middot; OPEN SOURCE &middot; BEING BUILT</p>
+          <p>Said DAY-vo. The TV experience: your daemons come to the sofa and watch with you, from a library of your own
+            films kept at home.</p>
+          <ul>
+            <li><b>THE SOFA</b>: up to six daemons on one TV, brought over from your companion, and the people of the house who are watching.</li>
+            <li><b>THE READOUT</b>: what most players hide. For each film, what the file truly is: its picture, its HDR and its sound, said plainly.</li>
+            <li><b>YOUR OWN LIBRARY</b>: your films stay on your own machines at home. Nothing is sent to a service.</li>
+          </ul>
+          <div class="shots">
+            <figure><img src="/img/daevo/sofa.jpg" alt="DAEVO's sofa screen: four daemons in a row, and three people to choose from under Who is watching" loading="lazy" width="1600" height="900">
+              <figcaption>The sofa, and who is watching.</figcaption></figure>
+            <figure><img src="/img/daevo/library.jpg" alt="DAEVO's library: tiles for five films and two episodes, each saying its resolution and HDR kind" loading="lazy" width="1600" height="900">
+              <figcaption>The library. Each tile says what the file is.</figcaption></figure>
+            <figure class="wide"><img src="/img/daevo/readout-dolby-vision.jpg" alt="A film's page in DAEVO with its FILE readout: HEVC Main 10, 1920x1080, Dolby Vision profile 8, BT.2020, and its sound" loading="lazy" width="2000" height="512">
+              <figcaption>A film's readout: Dolby Vision.</figcaption></figure>
+            <figure class="wide"><img src="/img/daevo/readout-hdr10-plus.jpg" alt="A film's page in DAEVO with its FILE readout: HEVC Main 10, 1280x720, HDR10+ with its mastering brightness" loading="lazy" width="2000" height="520">
+              <figcaption>And HDR10+, with how bright it was mastered.</figcaption></figure>
+          </div>
+          <p>These are the first screens, from Apple's simulator, with made-up films and a made-up household. Today it pairs
+            with a home hub, shows the sofa and the library, and reads a film's file. It does not play a film yet: that,
+            ratings with a daemon's face, and the daemons' say in what to watch come next.</p>
+          <div class="btns"><a class="btn" href="https://github.com/CodeMusic/daemons-DAEVO">On GitHub</a></div>
         </div>
       </article>
     </div>
