@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every app -- DAEMONS</title>
-<meta name="description" content="THE d-SUITE: the game, and the apps the daemons live and work in. DAEBOOK, CALLOW SCHOOL, COMMS, the COMPANION, THE TIINY, EMBODIED, the WORKSPACE and PRAXIS, each explained, and DAEVO, coming to the TV.">
+<meta name="description" content="THE d-SUITE: the game, and the apps the daemons live and work in. DAEBOOK, CALLOW SCHOOL, COMMS, the COMPANION, THE TIINY, EMBODIED, the WORKSPACE, PRAXIS and THEORIA, each explained, and what is coming: DAEVO on the TV, DAEMONS Server and the DAEMICOM.">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/css/site.css">
 <style>
@@ -24,6 +24,14 @@
   .app li { margin: 3px 0; }
   .app li b { color: var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: .06em; }
   .app .btns { margin-top: 6px; }
+  .app h3.mark { display: flex; align-items: center; gap: 12px; font-size: 26px; letter-spacing: .06em; margin-bottom: 6px; }
+  .app h3.mark b { color: var(--gold); }
+  .app .sub { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--emerald); margin: 16px 0 8px; }
+  .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 6px; }
+  .plans div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: rgba(255, 255, 255, .02); }
+  .plans b { display: block; color: var(--ink); font-family: var(--mono); font-size: 13px; letter-spacing: .06em; margin-bottom: 4px; }
+  .plans span { color: var(--dim); font-size: 15px; }
+  @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
   .soon-head { margin: 44px 0 0; font-family: var(--mono); letter-spacing: .18em; font-size: 15px; color: var(--gold); }
   .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 12px; }
   .shots figure { margin: 0; }
@@ -129,6 +137,17 @@
         </div>
       </article>
 
+      <article class="card app" id="theoria">
+        <div class="face"><img class="px" src="/img/daemons/orpheus.png" alt=""></div>
+        <div>
+          <h3>THEORIA</h3>
+          <p class="where">ON THE WEB &middot; FOR ANYONE</p>
+          <p>Learn by watching. Short shows, with voices and music, about how a company of daemons gets its work done,
+            played by the daemons themselves. You mostly watch, and now and then it is your move.</p>
+          <div class="btns"><a class="btn" href="https://eudaimonia.daemons.codemusic.ca/theoria">Watch an episode</a></div>
+        </div>
+      </article>
+
       <article class="card app" id="companion">
         <div class="face"><img class="px" src="/img/daemons/thread.png" alt=""></div>
         <div>
@@ -178,14 +197,35 @@
       <article class="card app" id="daevo">
         <div class="face"><img class="px" src="/img/daemons/broadcast.png" alt=""></div>
         <div>
-          <h3>DAEVO</h3>
+          <h3 class="mark" aria-label="DAEVO"><img src="/img/daevo/logo.svg" alt="" width="44" height="44"><span aria-hidden="true">Dae<b>Vo</b></span></h3>
           <p class="where">APPLE TV &middot; OPEN SOURCE &middot; BEING BUILT</p>
-          <p>Said DAY-vo. The TV experience: your daemons come to the sofa and watch with you, from a library of your own
-            films kept at home.</p>
+          <p>Said DAY-vo. The TV experience: the daemons you caught come out to the TV, watch with you, learn what you
+            like and go and find it. The thinking is done at home, by the house's own mind.</p>
+          <p class="sub">PLANNED, AND NOT BUILT YET</p>
+          <div class="plans">
+            <div><b>ONE PRESS TO RATE</b><span>While you watch, one press says how it landed. Seven steps, drawn as your daemon's
+              face going from one mood to another. Each person in the house has their own.</span></div>
+            <div><b>A JOB FOR EACH DAEMON</b><span>HUNT: go and find something specific. FOLLOW: keep a show, every new episode
+              on your shelf. PICK: fill a shelf with what it thinks you would like, unasked.</span></div>
+            <div><b>DESCRIBE IT, AND IT LOOKS</b><span>Tell a daemon the feel you are after, "slow, rainy, ends well", a
+              person, a word or a title. It looks through everything DAEVO can reach and brings back what it found, or says
+              it found nothing.</span></div>
+            <div><b>EACH HAS ITS OWN TASTE</b><span>A daemon's types and nature shape what it leans toward and how bold its picks
+              are. Two daemons given the same person make two different shelves, and each says why.</span></div>
+            <div><b>THE HEARTH MIND</b><span>Every hunt, pick and reason is thought by the mind your house already keeps, on a
+              small computer at home. The app never calls a model of its own.</span></div>
+            <div><b>A SOUND FOR EVERY PRESS</b><span>Made from the notes and voices of the daemons on your TV, so the same press
+              sounds different with a different party.</span></div>
+            <div><b>THE TASTE MAP</b><span>What DAEVO believes you like, with the evenings it learned that from, and a way to
+              say "that is wrong". Each daemon's record of good picks is plain to see.</span></div>
+            <div><b>FURTHER OFF</b><span>Live TV and recording through a tuner at home, so the daemons can hunt, follow and
+              pick from what is on the air.</span></div>
+          </div>
+          <p class="sub">WORKING TODAY</p>
           <ul>
-            <li><b>THE SOFA</b>: up to six daemons on one TV, brought over from your companion, and the people of the house who are watching.</li>
+            <li><b>THE SOFA</b>: up to six daemons on one TV, and the people of the house who are watching.</li>
             <li><b>THE READOUT</b>: what most players hide. For each film, what the file truly is: its picture, its HDR and its sound, said plainly.</li>
-            <li><b>YOUR OWN LIBRARY</b>: your films stay on your own machines at home. Nothing is sent to a service.</li>
+            <li><b>YOUR OWN LIBRARY</b>: your films stay on your own machines at home.</li>
           </ul>
           <div class="shots">
             <figure><img src="/img/daevo/sofa.jpg" alt="DAEVO's sofa screen: four daemons in a row, and three people to choose from under Who is watching" loading="lazy" width="1600" height="900">
@@ -198,12 +238,31 @@
               <figcaption>And HDR10+, with how bright it was mastered.</figcaption></figure>
           </div>
           <p>These are the first screens, from Apple's simulator, with made-up films and a made-up household. Today it pairs
-            with a home hub, shows the sofa and the library, and reads a film's file. It does not play a film yet: that,
-            ratings with a daemon's face, and the daemons' say in what to watch come next.</p>
+            with a home hub, shows the sofa and the library, and reads a film's file. Playing a film comes next, then the
+            list above, roughly in that order.</p>
           <div class="btns"><a class="btn" href="https://github.com/CodeMusic/daemons-DAEVO">On GitHub</a></div>
         </div>
       </article>
+
+      <article class="card app" id="server">
+        <div class="face"><img class="px" src="/img/daemons/cluster.png" alt=""></div>
+        <div>
+          <h3>DAEMONS SERVER</h3>
+          <p class="where">MAC &middot; LINUX &middot; OPEN SOURCE &middot; BEING BUILT &middot; THE NAME IS A DRAFT</p>
+          <p>Makes a computer you already own part of your household's daemons. It lends what it can, when you say it may:
+            idle and plugged in, at set hours, or always.</p>
+          <ul>
+            <li><b>THE MESH</b>: its spare thinking and processing, for the household's mind. Each job runs shut in a box of its own, and the household's words are never kept on it.</li>
+            <li><b>THE HOARD</b>: a drive or a folder, up to a size you set, for the household's own storage.</li>
+          </ul>
+          <p>It runs from its repository today. Nothing is published to download yet.</p>
+          <div class="btns"><a class="btn" href="https://github.com/CodeMusic/daemons-server">On GitHub</a></div>
+        </div>
+      </article>
     </div>
+
+    <p class="card exp" id="daemicom"><b>And the DAEMICOM.</b> A small console of its own for the TV, with the handhelds that join it. It is
+      still being designed, so it gets its card here when there is something to show.</p>
 
     <p class="card exp">The apps on phones are in testing now, and come to the App Store once Apple has reviewed them. What the
       site and the apps keep about you is on the <a href="https://eudaimonia.daemons.codemusic.ca/privacy">privacy page</a>.</p>

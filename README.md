@@ -13,7 +13,7 @@ about minds. The game, its design bible and its tools live at [CodeMusic/DAEMONS
 | `/story/` | **What happened to Crystal**: a comic, told in pictures and not in full |
 | `/eudaimonia-praxis/` | **EUDAIMONIA PRAXIS**: a comic of one idea, from planting to harvest. Every panel can be turned over at the soil, and each leaves a note; the twelve are THE MANIFOLD, a piano whose keys explain the company |
 | `/play/` | How to play (patch a cartridge you own) and where the ideas came from |
-| `/apps/` | **Every app, explained**: one section for each cell of THE HIVE (DAEBOOK, CALLOW SCHOOL, COMMS, the WORKSPACE, PRAXIS, EUDAIMONIA, the COMPANION, THE TIINY, EMBODIED, the game); the phone apps' cells land on their section; then **COMING SOON**: DAEVO, the TV experience, with its first screens |
+| `/apps/` | **Every app, explained**: one section for each cell of THE HIVE (DAEBOOK, CALLOW SCHOOL, COMMS, the WORKSPACE, PRAXIS, EUDAIMONIA, the COMPANION, THE TIINY, EMBODIED, the game); the phone apps' cells land on their section; then **COMING SOON**: DAEVO (the TV experience, its logo, what is planned and its first screens), DAEMONS Server, and a line for the DAEMICOM |
 
 **Every word on the site is a DRAFT** until the author approves it.
 
